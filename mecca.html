@@ -305,17 +305,32 @@
       </div>
     </fieldset>
 
-    <!-- 7. Which trial class -->
+    <!-- 7. Which day -->
+    <fieldset id="f-day">
+      <legend class="lbl">Which day? <span class="req">*</span></legend>
+      <div class="choices two">
+        <label class="choice">
+          <input type="radio" name="day" value="Tuesday" required>
+          <span><span class="t">Tuesday</span></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="day" value="Thursday">
+          <span><span class="t">Thursday</span></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- 8. Which trial class -->
     <fieldset id="f-trial">
       <legend class="lbl">Which trial class? <span class="req">*</span></legend>
       <div class="choices two">
         <label class="choice">
-          <input type="radio" name="trial" value="First trial class" required>
-          <span><span class="t">First trial class</span></span>
+          <input type="radio" name="trial" value="First trial class — 3:45–4:45 PM" required>
+          <span><span class="t">First trial class — 3:45–4:45 PM</span></span>
         </label>
         <label class="choice">
-          <input type="radio" name="trial" value="Second trial class">
-          <span><span class="t">Second trial class</span></span>
+          <input type="radio" name="trial" value="Second trial class — 4:45–5:45 PM">
+          <span><span class="t">Second trial class — 4:45–5:45 PM</span></span>
         </label>
       </div>
     </fieldset>
@@ -420,6 +435,7 @@
     var age    = val('childAge');
     var grade  = val('gradeLevel');
     var center = radioVal('center');
+    var day    = radioVal('day');
     var trial  = radioVal('trial');
     var photo  = radioVal('photo');
     var notes  = val('notes');
@@ -435,6 +451,7 @@
     mark('f-age', ageBad);     if (ageBad)  missing.push("child's age");
     mark('f-grade', !grade);   if (!grade)  missing.push('grade level');
     mark('f-center', !center); if (!center) missing.push('center');
+    mark('f-day', !day);       if (!day)    missing.push('day (Tuesday or Thursday)');
     mark('f-trial', !trial);   if (!trial)  missing.push('which trial class');
     mark('f-photo', !photo);   if (!photo)  missing.push('photo permission (Yes or No)');
 
@@ -456,6 +473,7 @@
       "Child's Age: " + ageNum,
       'Grade Level: ' + grade,
       'Center: ' + center,
+      'Day: ' + day,
       'Trial Class: ' + trial,
       'Photo consent: ' + (photo === 'YES' ? 'YES' : 'NO')
     ];
@@ -483,6 +501,7 @@
       "Child's Age": ageNum,
       'Grade Level': grade,
       'Center': center,
+      'Day': day,
       'Trial Class': trial,
       'Photo consent': (photo === 'YES' ? 'YES' : 'NO')
     };
