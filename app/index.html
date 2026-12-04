@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>USAVVF My Account — Athlete App Demo</title>
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#052c57" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="USAVVF" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <style>
+      #install-hint {
+        display: flex; align-items: center; gap: .5rem;
+        background: var(--sun-soft, #fff3d6); color: var(--ink, #10263f);
+        border-bottom: 2px solid var(--sun, #ffb81c);
+        padding: .55rem .8rem; font-weight: 700; font-size: .92rem; line-height: 1.35;
+      }
+      #install-hint[hidden] { display: none; }
+      #install-hint span { flex: 1; }
+      #install-hint button {
+        flex: none; border: none; background: transparent; color: inherit;
+        font-size: 1rem; font-weight: 800; cursor: pointer; padding: .2rem .45rem; min-height: auto;
+      }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #e9f2fa;
+        --bg-soft: #dcebf8;
+        --surface: #ffffff;
+        --surface-2: #f2f7fc;
+        --ink: #10263f;
+        --muted: #5b718c;
+        --line: #d7e5f2;
+        --blue: #0b63b8;
+        --blue-deep: #07407c;
+        --blue-dark: #052c57;
+        --sky: #38a3e8;
+        --sky-soft: #e1f1fd;
+        --sun: #ffb81c;
+        --sun-soft: #fff3d6;
+        --green: #179a68;
+        --green-soft: #dcf5ea;
+        --red: #d94f4f;
+        --red-soft: #fde7e7;
+        --shadow: 0 18px 50px rgba(7, 46, 92, .18);
+        --card-shadow: 0 4px 18px rgba(7, 46, 92, .08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #081627;
+          --bg-soft: #0c2138;
+          --surface: #102a44;
+          --surface-2: #0d2339;
+          --ink: #eaf3fc;
+          --muted: #9db6cf;
+          --line: #1f3c5c;
+          --blue: #2f8fe0;
+          --blue-deep: #1663ad;
+          --blue-dark: #0a2c50;
+          --sky: #5cb6f2;
+          --sky-soft: #14324f;
+          --sun: #ffc44d;
+          --sun-soft: #3d3010;
+          --green: #35c48d;
+          --green-soft: #10382a;
+          --red: #f07676;
+          --red-soft: #402020;
+          --shadow: 0 18px 50px rgba(0, 0, 0, .5);
+          --card-shadow: 0 4px 18px rgba(0, 0, 0, .3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: "Nunito", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Baloo 2", "Nunito", sans-serif; }
+      button { font-family: inherit; cursor: pointer; }
+      a { color: var(--blue); }
+
+      /* ---------- Page layout ---------- */
+      .page {
+        min-height: 100dvh;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2.5rem;
+        padding: 1.5rem 1rem 2.5rem;
+        background:
+          radial-gradient(700px 340px at 12% -60px, var(--bg-soft), transparent 70%),
+          radial-gradient(700px 340px at 88% -60px, var(--bg-soft), transparent 70%),
+          var(--bg);
+      }
+      .side { display: none; }
+      @media (min-width: 1020px) {
+        .page { align-items: center; }
+        .side { display: block; width: 340px; padding-top: .5rem; }
+      }
+      .side h2 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 .6rem; }
+      .side p { color: var(--muted); line-height: 1.55; margin: 0 0 1rem; font-size: .98rem; }
+      .side .feat { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .55rem; }
+      .side .feat li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: .65rem .85rem; font-weight: 700; font-size: .93rem; box-shadow: var(--card-shadow);
+        display: flex; gap: .6rem; align-items: center;
+      }
+      .side .feat .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); flex: none; }
+      .side .note {
+        background: var(--surface-2); border: 1px dashed var(--line); border-radius: 14px;
+        padding: .85rem 1rem; font-size: .9rem; line-height: 1.55; color: var(--muted);
+      }
+      .side .note strong { color: var(--ink); }
+
+      /* ---------- Phone-style app column ---------- */
+      .app {
+        width: 100%;
+        max-width: 430px;
+        background: var(--surface);
+        border-radius: 30px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--line);
+      }
+      @media (max-width: 480px) {
+        .page { padding: 0; }
+        .app { border-radius: 0; border: none; max-width: none; min-height: 100dvh; box-shadow: none; }
+      }
+
+      /* ---------- Login ---------- */
+      .login { padding: 0 0 1.6rem; }
+      .login-hero {
+        background: linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 62%, var(--blue-dark) 100%);
+        color: #fff; padding: 2rem 1.4rem 3.4rem; text-align: center; position: relative; overflow: hidden;
+      }
+      .login-hero::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 42px;
+        background: var(--surface); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      }
+      .flag-strip { display: flex; height: 6px; }
+      .flag-strip span { flex: 1; }
+      .flag-strip .r { background: #b22234; } .flag-strip .w { background: #fff; } .flag-strip .b { background: #3c3b6e; }
+      .hero-badge {
+        width: 74px; height: 74px; margin: 0 auto .7rem; border-radius: 50%;
+        background: #fff; display: grid; place-items: center;
+        box-shadow: 0 8px 24px rgba(0,0,0,.25);
+      }
+      .hero-badge svg { width: 46px; height: 46px; }
+      .login-hero h1 { margin: 0; font-size: 1.65rem; line-height: 1.15; }
+      .login-hero p { margin: .35rem 0 0; opacity: .88; font-weight: 600; font-size: .95rem; }
+      .login-form { padding: 0 1.4rem; margin-top: -.6rem; position: relative; z-index: 2; }
+      .field { margin-bottom: .9rem; }
+      .field label { display: block; font-weight: 800; font-size: .85rem; margin-bottom: .35rem; }
+      .field input {
+        width: 100%; padding: .8rem 1rem; font-size: 1rem; font-family: inherit; font-weight: 600;
+        border: 2px solid var(--line); border-radius: 14px; background: var(--surface-2); color: var(--ink);
+      }
+      .field input:focus { outline: none; border-color: var(--sky); background: var(--surface); }
+      .btn-main {
+        width: 100%; border: none; border-radius: 16px; padding: .95rem 1rem;
+        background: var(--blue); color: #fff; font-size: 1.08rem; font-weight: 800;
+        font-family: "Baloo 2", sans-serif; letter-spacing: .02em;
+        box-shadow: 0 8px 20px rgba(11, 99, 184, .35);
+      }
+      .btn-main:active { transform: scale(.985); }
+      .demo-hint {
+        margin-top: 1rem; background: var(--sun-soft); border: 1px solid var(--sun);
+        border-radius: 14px; padding: .7rem .9rem; font-size: .88rem; line-height: 1.5;
+      }
+      .demo-hint code { background: var(--surface); padding: .05rem .4rem; border-radius: 6px; font-weight: 700; }
+      .login-err { display: none; color: var(--red); font-weight: 700; font-size: .9rem; margin: .5rem 0 0; }
+
+      /* ---------- App shell ---------- */
+      .screen { display: none; }
+      .screen.active { display: block; }
+      .tabpane { display: none; padding-bottom: 6.2rem; }
+      .tabpane.active { display: block; }
+
+      .topbar {
+        background: linear-gradient(160deg, var(--blue) 0%, var(--blue-deep) 70%, var(--blue-dark) 100%);
+        color: #fff; padding: 1.1rem 1.15rem 1.3rem;
+      }
+      .topbar-row { display: flex; align-items: center; gap: .85rem; }
+      .avatar-wrap { position: relative; flex: none; }
+      .avatar {
+        width: 66px; height: 66px; border-radius: 50%;
+        background: linear-gradient(145deg, var(--sky), var(--blue-deep));
+        border: 3px solid #fff; display: grid; place-items: center;
+        font-family: "Baloo 2", sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff;
+        overflow: hidden;
+      }
+      .avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+      .avatar.has-photo span { display: none; }
+      .avatar.has-photo img { display: block; }
+      .cam-badge {
+        position: absolute; right: -2px; bottom: -2px; width: 26px; height: 26px; min-height: 26px;
+        border-radius: 50%; background: var(--sun); border: 2px solid #fff; display: grid; place-items: center;
+        padding: 0;
+      }
+      .cam-badge svg { width: 14px; height: 14px; }
+      .topbar h2 { margin: 0; font-size: 1.3rem; line-height: 1.15; }
+      .topbar .sub { opacity: .9; font-size: .88rem; font-weight: 600; }
+      .id-chip {
+        display: inline-block; margin-top: .3rem; background: rgba(255,255,255,.18);
+        border: 1px solid rgba(255,255,255,.35); padding: .12rem .55rem; border-radius: 999px;
+        font-size: .78rem; font-weight: 800; letter-spacing: .04em;
+      }
+      .logout {
+        margin-left: auto; flex: none; background: rgba(255,255,255,.16); color: #fff;
+        border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: .45rem .7rem;
+        font-weight: 800; font-size: .82rem;
+      }
+
+      .content { padding: 1rem 1.15rem 0; }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+        padding: 1rem; box-shadow: var(--card-shadow); margin-bottom: 1rem;
+      }
+      .card h3 { margin: 0 0 .6rem; font-size: 1.08rem; display: flex; align-items: center; gap: .5rem; }
+      .card h3 .ar { margin-left: auto; font-family: "Nunito", sans-serif; font-size: .85rem; color: var(--muted); font-weight: 700; }
+
+      /* Belt staircase — Sky Blue on the bottom step, climb up step by step.
+         Every step carries its drawn belt and its own certificate. */
+      .stairs { display: flex; flex-direction: column; gap: .5rem; margin: .2rem 0 .9rem; }
+      .stairs-top { text-align: center; font-weight: 800; font-size: .8rem; color: var(--muted); }
+      .stair {
+        background: var(--surface-2); border: 1px solid var(--line); border-bottom: 4px solid var(--line);
+        border-radius: 12px; padding: .55rem .6rem .65rem; margin-left: var(--in, 0px);
+      }
+      .stair.now { border-color: var(--sun); border-bottom-color: var(--sun); background: var(--sun-soft); }
+      .stair-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .45rem; }
+      .step-no {
+        width: 22px; height: 22px; min-height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center;
+        background: var(--surface); border: 2px solid var(--line); color: var(--muted);
+        font-family: "Baloo 2", sans-serif; font-size: .74rem; font-weight: 800; padding: 0;
+      }
+      .stair.done .step-no { background: var(--green); border-color: var(--green); color: #fff; }
+      .stair.now .step-no { background: var(--sun); border-color: #d99a06; color: #5c3d00; }
+      .stair-name { font-weight: 800; font-size: .88rem; line-height: 1.25; min-width: 0; }
+      .stair-name .desc { display: block; font-size: .72rem; font-weight: 700; color: var(--muted); }
+      .stair-status { margin-left: auto; flex: none; font-size: .74rem; font-weight: 800; color: var(--muted); }
+      .stair.done .stair-status { color: var(--green); }
+      .stair.now .stair-status { color: #9a6a00; }
+      @media (prefers-color-scheme: dark) { .stair.now .stair-status { color: var(--sun); } }
+      .stair-body { display: flex; align-items: center; gap: .6rem; }
+      .belt-bar {
+        flex: 1; height: 30px; border-radius: 7px; border: 2px solid rgba(0,0,0,.15);
+        position: relative; overflow: hidden; min-width: 0;
+      }
+      .belt-bar::before {
+        content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 15px;
+        transform: translateX(-50%); background: rgba(0,0,0,.16);
+        border-left: 2px solid rgba(0,0,0,.18); border-right: 2px solid rgba(0,0,0,.18);
+      }
+      .belt-bar::after {
+        content: ""; position: absolute; left: 0; right: 0; top: 3px; bottom: 3px;
+        border-top: 1px dashed rgba(255,255,255,.35); border-bottom: 1px dashed rgba(255,255,255,.35); pointer-events: none;
+      }
+      .belt-bar .belt-word {
+        position: absolute; left: 30px; top: 50%; transform: translateY(-50%); z-index: 1;
+        font-size: .56rem; font-weight: 900; letter-spacing: .16em; white-space: nowrap;
+      }
+      .belt-bar .stripes { position: absolute; right: 12px; top: 0; bottom: 0; display: flex; gap: 3px; z-index: 1; }
+      .belt-bar .stripes i { width: 7px; background: var(--sun); display: block; }
+      .belt-bar .stripes i.red { background: #d42b2b; }
+      .belt-bar .tick {
+        position: absolute; left: 8px; top: 50%; transform: translateY(-50%); z-index: 1;
+        color: #fff; font-weight: 900; font-size: .85rem; text-shadow: 0 1px 3px rgba(0,0,0,.45);
+      }
+      .cert {
+        width: 88px; flex: none; background: var(--surface); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: .35rem .25rem .4rem; text-align: center;
+        display: flex; flex-direction: column; align-items: center; gap: .2rem;
+      }
+      .cert svg { width: 46px; height: 36px; display: block; }
+      .cert .c-lbl { font-size: .64rem; font-weight: 800; line-height: 1.3; color: var(--muted); }
+      .cert.earned { border-color: var(--green); }
+      .cert.earned .c-lbl { color: var(--green); }
+      .cert.doing { border-color: var(--sun); }
+      .cert.doing .c-lbl { color: #9a6a00; }
+      @media (prefers-color-scheme: dark) { .cert.doing .c-lbl { color: var(--sun); } }
+      .stair.locked .cert { opacity: .55; }
+      .ring-row { display: flex; align-items: center; gap: 1rem; }
+      .ring { width: 92px; height: 92px; flex: none; }
+      .ring .track { stroke: var(--line); }
+      .ring .prog { stroke: var(--blue); stroke-linecap: round; }
+      .ring text { font-family: "Baloo 2", sans-serif; font-weight: 800; fill: var(--ink); }
+      .ring-row p { margin: 0; line-height: 1.5; font-size: .95rem; }
+      .ring-row p strong { color: var(--blue); }
+
+      .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+      .stat {
+        border-radius: 18px; padding: .85rem .95rem; border: 1px solid var(--line);
+        background: var(--surface-2);
+      }
+      .stat .big { font-family: "Baloo 2", sans-serif; font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+      .stat .lbl { font-size: .82rem; font-weight: 700; color: var(--muted); }
+      .stat.sun { background: var(--sun-soft); } .stat.green { background: var(--green-soft); }
+      .stat.sky { background: var(--sky-soft); } .stat.red { background: var(--red-soft); }
+
+      .next-tech {
+        display: flex; align-items: center; gap: .8rem; width: 100%; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: .7rem;
+      }
+      .thumb {
+        width: 62px; height: 62px; border-radius: 12px; flex: none; position: relative;
+        background: linear-gradient(150deg, var(--sky), var(--blue-deep)); display: grid; place-items: center;
+      }
+      .thumb::after {
+        content: ""; width: 0; height: 0; border-left: 13px solid #fff;
+        border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 3px;
+      }
+      .next-tech .t-name { font-weight: 800; line-height: 1.3; }
+      .next-tech .t-cat { font-size: .82rem; color: var(--muted); font-weight: 700; }
+      .chev { margin-left: auto; color: var(--muted); font-size: 1.3rem; font-weight: 800; flex: none; }
+
+      /* Bottom nav */
+      .tabbar {
+        position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
+        background: var(--surface); border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: repeat(5, 1fr);
+        padding: .45rem .4rem calc(.45rem + env(safe-area-inset-bottom));
+      }
+      .tabbtn { position: relative; }
+      .tabbtn .badge {
+        position: absolute; top: 4px; right: calc(50% - 20px); background: var(--red); color: #fff;
+        font-size: .62rem; font-weight: 900; min-width: 17px; height: 17px; border-radius: 99px;
+        display: grid; place-items: center; padding: 0 4px; border: 2px solid var(--surface);
+      }
+      /* Simple next-steps & parent guide */
+      .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      .steps li { display: flex; gap: .75rem; position: relative; padding-bottom: .9rem; }
+      .steps li:last-child { padding-bottom: 0; }
+      .steps li::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--line); }
+      .steps li:last-child::before { display: none; }
+      .step-num {
+        width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1rem; z-index: 1;
+        background: var(--sky-soft); color: var(--blue); border: 2px solid var(--line);
+      }
+      .steps li.now .step-num { background: var(--blue); color: #fff; border-color: var(--blue); }
+      .steps li.done .step-num { background: var(--green); color: #fff; border-color: var(--green); }
+      .step-body { padding-top: .3rem; }
+      .step-body strong { display: block; line-height: 1.3; font-size: .98rem; }
+      .step-body span { display: block; color: var(--muted); font-weight: 600; font-size: .86rem; line-height: 1.45; margin-top: .15rem; }
+      .need-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+      .need-list li { display: flex; gap: .6rem; align-items: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .7rem; font-weight: 700; font-size: .92rem; line-height: 1.4; }
+      .need-list .ic { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .78rem; font-weight: 900; margin-top: .05rem; }
+      .need-list .ic.ok { background: var(--green-soft); color: var(--green); }
+      .need-list .ic.wait { background: var(--sun-soft); color: #9a6a00; }
+      .parent-tip { background: var(--sky-soft); border-radius: 14px; padding: .75rem .85rem; font-size: .9rem; line-height: 1.55; font-weight: 600; margin-bottom: .9rem; }
+      .parent-tip strong { color: var(--blue); }
+      /* Notifications */
+      .notif { display: flex; gap: .75rem; border: 1px solid var(--line); border-radius: 16px; padding: .85rem .9rem; margin-bottom: .7rem; background: var(--surface); }
+      .notif.unread { border-color: var(--sky); background: var(--sky-soft); }
+      .notif-ic { width: 42px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center; font-size: 1.15rem; background: var(--surface-2); border: 1px solid var(--line); }
+      .notif.unread .notif-ic { background: var(--surface); }
+      .notif .n-title { font-weight: 800; line-height: 1.3; font-size: .95rem; }
+      .notif .n-body { font-size: .86rem; color: var(--muted); font-weight: 600; line-height: 1.45; margin-top: .15rem; }
+      .notif .n-time { font-size: .76rem; font-weight: 800; color: var(--muted); margin-top: .3rem; }
+      .shared-note { display: flex; gap: .6rem; align-items: flex-start; background: var(--green-soft); border-radius: 12px; padding: .65rem .75rem; font-size: .86rem; line-height: 1.5; font-weight: 700; margin-top: .9rem; }
+      @media (max-width: 480px) { .tabbar { position: fixed; } }
+      .tabbtn {
+        background: none; border: none; border-radius: 14px; padding: .45rem .2rem; min-height: 52px;
+        display: flex; flex-direction: column; align-items: center; gap: 2px;
+        color: var(--muted); font-weight: 800; font-size: .74rem;
+      }
+      .tabbtn svg { width: 23px; height: 23px; }
+      .tabbtn.on { color: var(--blue); background: var(--sky-soft); }
+
+      /* Belt tab */
+      .belt-tabs { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .3rem; margin-bottom: .4rem; scrollbar-width: none; }
+      .belt-tabs::-webkit-scrollbar { display: none; }
+      .belt-tab {
+        flex: none; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: .5rem .9rem; font-weight: 800; font-size: .88rem;
+        display: flex; align-items: center; gap: .45rem;
+      }
+      .belt-tab .sw { width: 22px; height: 11px; border-radius: 4px; border: 1px solid rgba(0,0,0,.2); }
+      .belt-tab.on { border-color: var(--blue); background: var(--sky-soft); color: var(--blue); }
+      .belt-tab.locked { opacity: .55; }
+      .cat { border: 1px solid var(--line); border-radius: 18px; margin-bottom: .7rem; overflow: hidden; background: var(--surface); }
+      .cat-head {
+        width: 100%; display: flex; align-items: center; gap: .7rem; text-align: left;
+        background: var(--surface); border: none; padding: .8rem .9rem; min-height: 56px;
+      }
+      .cat-tile {
+        width: 50px; height: 42px; border-radius: 12px; flex: none; display: grid; place-items: center;
+        color: #fff; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: .74rem; letter-spacing: -.01em; padding: 0 2px; text-align: center; line-height: 1.15;
+      }
+      .cat-name { font-weight: 800; line-height: 1.25; font-size: .98rem; }
+      .cat-name .ar { display: block; font-size: .8rem; color: var(--muted); font-weight: 700; }
+      .cat-meta { margin-left: auto; text-align: right; flex: none; }
+      .cat-meta .frac { font-weight: 800; font-size: .85rem; color: var(--blue); }
+      .mini-bar { width: 64px; height: 7px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 4px; }
+      .mini-bar i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+      .cat-body { display: none; border-top: 1px solid var(--line); background: var(--surface-2); padding: .45rem; }
+      .cat.open .cat-body { display: block; }
+      .cat.open .chev { transform: rotate(90deg); }
+      .tech {
+        width: 100%; display: flex; align-items: center; gap: .65rem; text-align: left;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: .6rem .65rem; margin-bottom: .45rem;
+      }
+      .tech:last-child { margin-bottom: 0; }
+      .play {
+        width: 40px; height: 40px; min-height: 40px; border-radius: 50%; flex: none; border: none;
+        background: var(--blue); display: grid; place-items: center; padding: 0;
+      }
+      .play::after {
+        content: ""; width: 0; height: 0; border-left: 11px solid #fff;
+        border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px;
+      }
+      .play.locked { background: var(--muted); }
+      .tech .t-name { font-weight: 800; font-size: .93rem; line-height: 1.3; }
+      .tech .t-sub { font-size: .8rem; color: var(--muted); font-weight: 600; }
+      .pill {
+        flex: none; margin-left: auto; font-size: .72rem; font-weight: 800; padding: .22rem .55rem;
+        border-radius: 999px; white-space: nowrap;
+      }
+      .pill.done { background: var(--green-soft); color: var(--green); }
+      .pill.doing { background: var(--sun-soft); color: #9a6a00; }
+      @media (prefers-color-scheme: dark) { .pill.doing { color: var(--sun); } }
+      .pill.todo { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+      .locked-note { padding: 1rem; text-align: center; color: var(--muted); font-weight: 700; line-height: 1.5; }
+
+      /* Tests tab */
+      .test-row {
+        display: flex; gap: .8rem; align-items: center; border: 1px solid var(--line);
+        border-radius: 16px; padding: .8rem .9rem; margin-bottom: .7rem; background: var(--surface);
+      }
+      .score-badge {
+        width: 54px; height: 54px; border-radius: 16px; flex: none; display: grid; place-items: center;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.05rem; text-align: center; line-height: 1.05;
+      }
+      .score-badge small { display: block; font-size: .62rem; font-family: "Nunito", sans-serif; }
+      .sb-green { background: var(--green-soft); color: var(--green); }
+      .sb-sun { background: var(--sun-soft); color: #9a6a00; }
+      @media (prefers-color-scheme: dark) { .sb-sun { color: var(--sun); } }
+      .sb-sky { background: var(--sky-soft); color: var(--blue); }
+      .test-row .t-name { font-weight: 800; line-height: 1.3; }
+      .test-row .t-sub { font-size: .83rem; color: var(--muted); font-weight: 600; line-height: 1.4; }
+      .stars { color: var(--sun); letter-spacing: .1em; font-size: .9rem; }
+
+      /* Payments tab */
+      .pay-row {
+        display: flex; align-items: center; gap: .8rem; border: 1px solid var(--line);
+        border-radius: 16px; padding: .85rem .9rem; margin-bottom: .7rem; background: var(--surface);
+      }
+      .pay-row .amt { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.25rem; }
+      .pay-row .t-name { font-weight: 800; line-height: 1.3; }
+      .pay-row .t-sub { font-size: .83rem; color: var(--muted); font-weight: 600; }
+      .tag { flex: none; margin-left: auto; font-size: .75rem; font-weight: 800; padding: .3rem .6rem; border-radius: 999px; }
+      .tag.paid { background: var(--green-soft); color: var(--green); }
+      .tag.due { background: var(--red-soft); color: var(--red); }
+      .btn-pay {
+        display: block; width: 100%; text-align: center; text-decoration: none;
+        background: var(--red); color: #fff; border-radius: 14px; padding: .85rem 1rem;
+        font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.02rem; margin-top: .3rem;
+        box-shadow: 0 8px 18px rgba(217, 79, 79, .3);
+      }
+      .btn-pay.green { background: var(--green); box-shadow: 0 8px 18px rgba(23, 154, 104, .3); }
+
+      /* Video modal */
+      .modal {
+        position: fixed; inset: 0; z-index: 60; display: none;
+        background: rgba(4, 20, 40, .72); padding: 1rem; align-items: center; justify-content: center;
+      }
+      .modal.open { display: flex; }
+      .modal-box {
+        background: var(--surface); color: var(--ink); border-radius: 22px; width: 100%; max-width: 430px;
+        overflow: hidden; box-shadow: var(--shadow);
+      }
+      .video-stage {
+        aspect-ratio: 16 / 9; background: linear-gradient(150deg, var(--blue-deep), var(--blue-dark));
+        display: grid; place-items: center; color: #fff; text-align: center; padding: 1rem; position: relative;
+      }
+      .video-stage .big-play {
+        width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.16);
+        border: 2px solid rgba(255,255,255,.6); display: grid; place-items: center; margin: 0 auto .5rem;
+      }
+      .video-stage .big-play::after {
+        content: ""; width: 0; height: 0; border-left: 20px solid #fff;
+        border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px;
+      }
+      .video-stage p { margin: 0; font-weight: 700; font-size: .9rem; opacity: .92; line-height: 1.45; }
+      .modal-body { padding: 1rem 1.1rem 1.2rem; }
+      .modal-body h3 { margin: 0 0 .3rem; font-size: 1.15rem; }
+      .modal-body p { margin: 0 0 .9rem; color: var(--muted); line-height: 1.5; font-size: .93rem; }
+      .btn-ghost {
+        width: 100%; border: 2px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 14px; padding: .75rem; font-weight: 800; font-size: .98rem;
+      }
+      .toast {
+        position: fixed; left: 50%; bottom: 6.4rem; transform: translateX(-50%) translateY(20px);
+        background: var(--ink); color: var(--bg); padding: .65rem 1.1rem; border-radius: 999px;
+        font-weight: 800; font-size: .9rem; opacity: 0; pointer-events: none; transition: all .25s; z-index: 70;
+        max-width: 92vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+
+      <!-- ===================== APP ===================== -->
+      <div class="app" id="app">
+        <!-- Install hint (PWA) -->
+        <div id="install-hint" hidden>
+          <span id="install-hint-text"></span>
+          <button id="install-hint-close" type="button" aria-label="Close">✕</button>
+        </div>
+
+
+        <!-- LOGIN -->
+        <section class="screen active" id="screen-login">
+          <div class="flag-strip"><span class="r"></span><span class="w"></span><span class="b"></span><span class="r"></span><span class="w"></span><span class="b"></span></div>
+          <div class="login">
+            <div class="login-hero">
+              <div class="hero-badge" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="10" r="5" fill="#0b63b8"/><path d="M24 16 L24 28 M24 20 L12 26 M24 20 L36 14 M24 28 L14 40 M24 28 L34 38" stroke="#0b63b8" stroke-width="4" stroke-linecap="round"/></svg>
+              </div>
+              <h1>USAVVF My Account</h1>
+              <p>USA Vovinam Viet Vo Dao Federation<br />Every athlete has their own account ⭐</p>
+            </div>
+            <form class="login-form" id="login-form">
+              <div class="field">
+                <label for="username">Username</label>
+                <input id="username" type="text" autocomplete="username" value="noah.usavvf" />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" autocomplete="current-password" value="champion" />
+              </div>
+              <button class="btn-main" type="submit">Log In →</button>
+              <p class="login-err" id="login-err">Please type your username and password.</p>
+              <div class="demo-hint">
+                <strong>One login for the whole family</strong> — parent and child use the <strong>same username &amp; password</strong> for this athlete. No separate parent account to remember.<br />
+                Try: <code>noah.usavvf</code> / <code>champion</code> (any password works in this demo).
+              </div>
+              <div class="shared-note"><span>👨‍👦</span><span>Same account on Mom/Dad's phone and the child's tablet — progress, videos and messages from the federation appear in both places.</span></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- MAIN APP -->
+        <section class="screen" id="screen-main">
+          <div class="topbar">
+            <div class="topbar-row">
+              <div class="avatar-wrap">
+                <div class="avatar" id="avatar"><span id="avatar-initials">N</span><img id="avatar-img" alt="Athlete photo" /></div>
+                <button class="cam-badge" id="photo-btn" aria-label="Add athlete photo" title="Add photo">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#10263f"/><circle cx="12" cy="13" r="3.4" fill="#ffb81c"/></svg>
+                </button>
+                <input type="file" id="photo-input" accept="image/*" hidden />
+              </div>
+              <div>
+                <h2 id="athlete-name">Noah</h2>
+                <div class="sub">Mecca Center · K–4th Grade Group</div>
+                <span class="id-chip">ATHLETE ID · USAVVF-0001</span>
+              </div>
+              <button class="logout" id="logout-btn">Log out</button>
+            </div>
+          </div>
+
+          <!-- HOME -->
+          <div class="tabpane active" id="pane-home">
+            <div class="content">
+              <div class="card">
+                <h3>🥋 My Belt Stairs <span class="ar">Climb up! ↑</span></h3>
+                <div class="stairs" id="belt-journey"></div>
+                <p style="margin:0 0 .8rem; color:var(--muted); font-weight:700; font-size:.86rem; line-height:1.5;">Sky Blue is every child's first belt — step 1 at the bottom. Every step has its own belt <strong>and its own certificate</strong>: pass the test, earn the certificate, climb to the next step. Yellow Belt 1st Dang at the top is Vovinam's level equal to a black belt in other martial arts.</p>
+                <div class="ring-row">
+                  <svg class="ring" viewBox="0 0 92 92">
+                    <circle class="track" cx="46" cy="46" r="38" fill="none" stroke-width="10" />
+                    <circle class="prog" id="ring-prog" cx="46" cy="46" r="38" fill="none" stroke-width="10"
+                      stroke-dasharray="238.7" stroke-dashoffset="238.7" transform="rotate(-90 46 46)" />
+                    <text x="46" y="52" text-anchor="middle" font-size="19" id="ring-text">0%</text>
+                  </svg>
+                  <p id="ring-caption"></p>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>🗓️ What's Next for Noah <span class="ar">3 simple steps</span></h3>
+                <ol class="steps">
+                  <li class="now"><span class="step-num">1</span><div class="step-body"><strong>Learn 3 techniques this week</strong><span>Side Kick · Back Fall · Inside Block — tap My Belt below to watch each video.</span></div></li>
+                  <li><span class="step-num">2</span><div class="step-body"><strong>Mini-Test 3 — in class</strong><span>Falls &amp; Rolls only. No surprises: it's the 3 falls listed in My Tests.</span></div></li>
+                  <li><span class="step-num">3</span><div class="step-body"><strong>Dark Blue Belt Test — end of December</strong><span>When every technique says ✓ Learned and all mini-tests are passed, Noah is ready.</span></div></li>
+                </ol>
+              </div>
+
+              <div class="card">
+                <h3>✅ What Noah Needs to Pass the Dark Blue Belt</h3>
+                <ul class="need-list">
+                  <li><span class="ic ok">✓</span><span><strong>Stances &amp; basics</strong> — done</span></li>
+                  <li><span class="ic wait">•</span><span><strong>3 techniques left to finish</strong> — Side Kick, Back Fall, Inside Block (see step 1)</span></li>
+                  <li><span class="ic wait">•</span><span><strong>1 mini-test left</strong> — Mini-Test 3, Falls &amp; Rolls</span></li>
+                  <li><span class="ic ok">✓</span><span><strong>Uniform</strong> — order below so it's ready for test day</span></li>
+                </ul>
+                <p style="margin:.7rem 0 0; color:var(--muted); font-weight:700; font-size:.88rem; line-height:1.5;">Parents: that's it. If this list is all ✓, your child is ready — nothing hidden.</p>
+              </div>
+
+              <div class="stat-grid">
+                <div class="stat sun"><div class="big" id="stat-stars">★ 14</div><div class="lbl">Stars earned</div></div>
+                <div class="stat green"><div class="big" id="stat-tests">2 / 3</div><div class="lbl">Mini-tests passed</div></div>
+                <div class="stat sky"><div class="big">Tue · Thu</div><div class="lbl">Next class 3:45–4:45 PM</div></div>
+                <div class="stat red"><div class="big">$60</div><div class="lbl">Uniform — not paid yet</div></div>
+              </div>
+
+              <div class="card">
+                <h3>▶️ Up Next — Keep Practicing</h3>
+                <button class="next-tech" id="next-tech-btn">
+                  <span class="thumb"></span>
+                  <span>
+                    <span class="t-name" id="next-tech-name">Đá Tạt — Side Kick</span><br />
+                    <span class="t-cat" id="next-tech-cat">Leg Techniques · Watch the coach's video</span>
+                  </span>
+                  <span class="chev">›</span>
+                </button>
+              </div>
+
+              <div class="card">
+                <h3>📣 Coach's Note</h3>
+                <p style="margin:0; line-height:1.55;">Great work this week, Noah! Practice your <strong>falls (Ngã)</strong> at home on a soft mat — the next mini-test is coming soon. Belt test at the end of December. 💪</p>
+              </div>
+
+              <button class="card" id="home-alert-preview" style="width:100%; text-align:left; cursor:pointer; font:inherit; color:inherit;">
+                <h3>🔔 Latest Message <span class="ar">Tap to see all →</span></h3>
+                <p style="margin:0; line-height:1.55;"><strong>Class reminder:</strong> Tuesday 3:45 PM at Mecca Center. Please bring your uniform. <span style="color:var(--muted); font-weight:700;">· From USAVVF Admin · Today</span></p>
+              </button>
+            </div>
+          </div>
+
+          <!-- BELT / TECHNIQUES -->
+          <div class="tabpane" id="pane-belt">
+            <div class="content">
+              <h2 style="margin:.2rem 0 .7rem; font-size:1.35rem;">My Techniques 📚</h2>
+              <div class="parent-tip"><strong>For parents — how to read this page:</strong> 🟢 <strong>✓ Learned</strong> = passed in class &nbsp;·&nbsp; 🟡 <strong>Learning…</strong> = working on it now &nbsp;·&nbsp; ⚪ <strong>Not started</strong> = coming later. Tap any technique to watch the coach's video and practice at home.</div>
+              <div class="belt-tabs" id="belt-tabs"></div>
+              <p id="belt-summary" style="color:var(--muted); font-weight:700; margin:.2rem 0 .8rem; line-height:1.5;"></p>
+              <div id="cat-list"></div>
+            </div>
+          </div>
+
+          <!-- TESTS -->
+          <div class="tabpane" id="pane-tests">
+            <div class="content">
+              <h2 style="margin:.2rem 0 .7rem; font-size:1.35rem;">My Tests 🏅</h2>
+              <div class="parent-tip"><strong>No surprises:</strong> every test below lists <strong>exactly which techniques</strong> will be checked — the same ones with videos in My Belt. If your child can do those, they're ready.</div>
+              <div class="card">
+                <h3>Belt Test Readiness</h3>
+                <div class="ring-row">
+                  <svg class="ring" viewBox="0 0 92 92">
+                    <circle class="track" cx="46" cy="46" r="38" fill="none" stroke-width="10" />
+                    <circle class="prog" cx="46" cy="46" r="38" fill="none" stroke-width="10"
+                      stroke-dasharray="238.7" stroke-dashoffset="76.4" transform="rotate(-90 46 46)" style="stroke:var(--sun)" />
+                    <text x="46" y="52" text-anchor="middle" font-size="19">68%</text>
+                  </svg>
+                  <p>Mini-tests every <strong>2 weeks</strong> check a few techniques at a time. Finish them all and you're ready for the <strong>Dark Blue Belt test — end of December</strong>.</p>
+                </div>
+              </div>
+              <div id="test-list"></div>
+            </div>
+          </div>
+
+          <!-- ALERTS / NOTIFICATIONS -->
+          <div class="tabpane" id="pane-alerts">
+            <div class="content">
+              <h2 style="margin:.2rem 0 .7rem; font-size:1.35rem;">Messages 🔔</h2>
+              <div class="parent-tip"><strong>How this works:</strong> when the federation or the coach sends a message, it arrives <strong>here instantly</strong> — on the parent's phone and the child's device, because you share the same login. No group chats to search through.</div>
+              <div class="notif unread"><div class="notif-ic">🥋</div><div><div class="n-title">Class reminder — Tuesday 3:45 PM</div><div class="n-body">Mecca Center, K–4th group. Please bring your uniform and water bottle.</div><div class="n-time">USAVVF Admin · Today</div></div></div>
+              <div class="notif unread"><div class="notif-ic">🏅</div><div><div class="n-title">Mini-Test 3 is coming</div><div class="n-body">Falls &amp; Rolls only: Front Fall, Back Fall, Side Fall. The 3 videos are in My Belt → Falls &amp; Rolls.</div><div class="n-time">Coach Redouane · Yesterday</div></div></div>
+              <div class="notif"><div class="notif-ic">👕</div><div><div class="n-title">Uniforms are in stock</div><div class="n-body">Pay $60 in the Payments tab and pick up the uniform at the start of any class.</div><div class="n-time">USAVVF Admin · Dec 1</div></div></div>
+              <div class="notif"><div class="notif-ic">🎉</div><div><div class="n-title">Well done on Mini-Test 2 — 8/10!</div><div class="n-body">Great power on the hook punch. Keep your guard up — see the full note in My Tests.</div><div class="n-time">Coach Redouane · Nov 28</div></div></div>
+              <p style="color:var(--muted); font-weight:700; font-size:.88rem; line-height:1.55; text-align:center; margin:.4rem 0 0;">In the live app these also arrive as a phone notification,<br />even when the app is closed.</p>
+            </div>
+          </div>
+
+          <!-- PAYMENTS -->
+          <div class="tabpane" id="pane-pay">
+            <div class="content">
+              <h2 style="margin:.2rem 0 .7rem; font-size:1.35rem;">Payments 💳</h2>
+              <div id="pay-list"></div>
+              <div class="card">
+                <h3>👕 My Uniform</h3>
+                <p style="margin:0 0 .4rem; line-height:1.55;">Vovinam uniform (Vo Phuc) — <strong>$60</strong>, in stock at the center. Pick it up at the beginning of any class once it's paid.</p>
+                <p style="margin:0; color:var(--muted); font-weight:700;">Size: Child M · Status: <span style="color:var(--red);">Not paid yet</span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB BAR -->
+          <nav class="tabbar" aria-label="Main">
+            <button class="tabbtn on" data-tab="home">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
+              Home
+            </button>
+            <button class="tabbtn" data-tab="belt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 8c0 5 3.5 8 8 8s8-3 8-8"/><path d="M9 8v13M15 8v13"/></svg>
+              My Belt
+            </button>
+            <button class="tabbtn" data-tab="tests">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+              Tests
+            </button>
+            <button class="tabbtn" data-tab="alerts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+              Messages
+              <span class="badge">2</span>
+            </button>
+            <button class="tabbtn" data-tab="pay">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+              Payments
+            </button>
+          </nav>
+        </section>
+      </div>
+
+      <!-- ===================== SIDE PANEL (desktop) ===================== -->
+      <aside class="side">
+        <h2>One simple account — for parent &amp; child</h2>
+        <p>Parent and child share the <strong>same username &amp; password</strong> for each athlete, so both see the same thing — kept deliberately simple, so a parent understands it in seconds and a child knows exactly what's coming:</p>
+        <ul class="feat">
+          <li><span class="dot"></span> “What's Next” — 3 plain steps to the belt test</li>
+          <li><span class="dot"></span> “What my child needs to pass” checklist</li>
+          <li><span class="dot"></span> Belt progress &amp; a coach video per technique</li>
+          <li><span class="dot"></span> Instant messages from admin &amp; coach</li>
+          <li><span class="dot"></span> Mini-test scores every two weeks</li>
+          <li><span class="dot"></span> Fees paid — and what is still due</li>
+        </ul>
+        <div class="note">
+          <strong>Ideas borrowed from digital platforms:</strong> belt-promotion tracking like taekwondo club apps (Rakin), a clean club dashboard like DojoDesk, and direct-to-family messaging like MyDojang &amp; TeamSnap — but stripped down on purpose: no feeds, no clutter, just <strong>what's next, what to practice, and what the coach said</strong>, built around USAVVF's own belt program.
+          This version is a <strong>clickable demo with one sample athlete</strong>; live push notifications and real accounts come with the server version, once approved.
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===================== VIDEO MODAL ===================== -->
+    <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <div class="video-stage">
+          <div>
+            <div class="big-play"></div>
+            <p>Coach's technique video<br />will play here</p>
+          </div>
+        </div>
+        <div class="modal-body">
+          <h3 id="modal-title">Technique</h3>
+          <p id="modal-desc"></p>
+          <button class="btn-ghost" id="modal-close">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* ================= DATA (sample athlete — demo) ================= */
+      var CATEGORIES = [
+        { id: "stances",  en: "Stances",            ar: "الوضعيات",            color: "#0b63b8", tag: "TẤN" },
+        { id: "basics",   en: "Basic Techniques",   ar: "التقنيات الأساسية",   color: "#7c4dff", tag: "CƠ BẢN" },
+        { id: "hands",    en: "Hand Techniques",    ar: "تقنيات الأيدي",       color: "#e07b00", tag: "ĐẤM" },
+        { id: "legs",     en: "Leg Techniques",     ar: "تقنيات الأرجل",       color: "#179a68", tag: "ĐÁ" },
+        { id: "falls",    en: "Falls & Rolls",      ar: "السقوط",              color: "#0097a7", tag: "NGÃ" },
+        { id: "defense",  en: "Defense Techniques", ar: "تقنيات الدفاع",       color: "#3c3b6e", tag: "GẠT" },
+        { id: "locks",    en: "Locks & Keys",       ar: "تقنيات المفاتيح",     color: "#8d5a2b", tag: "KHÓA" },
+        { id: "attack",   en: "Attack Techniques",  ar: "تقنيات الهجوم",       color: "#d94f4f", tag: "CÔNG" },
+        { id: "forms",    en: "Imaginary Combat",   ar: "المنازلة الخيالية",   color: "#5e35b1", tag: "QUYỀN" },
+        { id: "philo",    en: "Philosophy",         ar: "الفلسفة",             color: "#b8860b", tag: "ĐẠO" },
+        { id: "fitness",  en: "Physical Abilities", ar: "القدرات البدنية",     color: "#2e7d32", tag: "THỂ LỰC" }
+      ];
+
+      /* status: done = learned, doing = in progress, todo = not started */
+      var BELTS = [
+        {
+          id: "skyblue", name: "Sky-Blue Belt", vn: "Lam Đai", color: "#7ec3ee", state: "done",
+          summary: "Finished! 🎉 Noah passed the Sky-Blue test — every technique below is learned.",
+          cats: {
+            stances: [["Trung Bình Tấn", "Middle stance", "done"], ["Đinh Tấn", "Front stance", "done"]],
+            basics:  [["Nghiêm Lễ", "Vovinam salute", "done"], ["Bái Tổ", "Bow to the founder", "done"]],
+            hands:   [["Đấm Thẳng", "Straight punch", "done"]],
+            falls:   [["Ngã Trước", "Front fall", "done"]],
+            philo:   [["10 Principles — Part 1", "The first five principles", "done"]]
+          }
+        },
+        {
+          id: "blue", name: "Dark Blue Belt", vn: "Thanh Đai", color: "#0b63b8", state: "now",
+          summary: "Noah's current belt. Tap a group, then tap any technique to watch the coach's video for it.",
+          cats: {
+            stances: [["Trung Bình Tấn", "Middle stance — review", "done"], ["Đinh Tấn", "Front stance — review", "done"], ["Xà Tấn", "Side / snake stance", "doing"], ["Hạc Tấn", "Crane stance (one leg)", "todo"]],
+            basics:  [["Nghiêm Lễ", "Vovinam salute", "done"], ["Đứng Nghiêm", "Attention position", "done"], ["Di Chuyển Tấn", "Moving between stances", "doing"]],
+            hands:   [["Đấm Thẳng", "Straight punch", "done"], ["Đấm Móc", "Hook punch", "doing"], ["Đấm Thấp", "Low punch", "todo"], ["Chém Cạnh Tay", "Knife-hand strike", "todo"]],
+            legs:    [["Đá Thẳng", "Front kick", "done"], ["Đá Tạt", "Side kick", "doing"], ["Đá Vòng Cầu", "Roundhouse kick", "todo"], ["Đá Hậu", "Back kick", "todo"]],
+            falls:   [["Ngã Trước", "Front fall", "done"], ["Ngã Sau", "Back fall", "doing"], ["Ngã Nghiêng", "Side fall", "todo"], ["Lộn Trước", "Forward roll", "todo"]],
+            defense: [["Gạt Ngoài", "Outside block", "done"], ["Gạt Trong", "Inside block", "doing"], ["Gạt Trên", "High block", "todo"], ["Gạt Dưới", "Low block", "todo"]],
+            locks:   [["Khóa Cổ Tay 1", "Wrist lock No. 1", "doing"], ["Khóa Cổ Tay 2", "Wrist lock No. 2", "todo"], ["Bẻ Tay", "Arm lock basics", "todo"]],
+            attack:  [["Đấm Phối Hợp 1–2", "Jab–cross combination", "doing"], ["Đá + Đấm", "Kick–punch combination", "todo"]],
+            forms:   [["Quay Quyền", "Quay Quyen form", "doing"], ["Tchinluc 1", "Strategy form No. 1", "todo"], ["Tchinluc 2", "Strategy form No. 2", "todo"]],
+            philo:   [["10 Principles — Part 2", "Principles 6 to 10", "doing"], ["Vovinam Spirit", "Respect, discipline, helping others", "todo"]],
+            fitness: [["Push-ups × 15", "Strength", "done"], ["Sprint 30 m", "Speed", "doing"], ["Run 800 m", "Endurance", "todo"], ["Splits Stretch", "Flexibility", "doing"], ["Ladder Drills", "Agility & coordination", "todo"]]
+          }
+        },
+        {
+          id: "cap1", name: "Cap 1", vn: "Thanh Đai Cấp 1", color: "#083d75", state: "locked",
+          summary: "", cats: {}
+        },
+        {
+          id: "cap2", name: "Cap 2", vn: "Thanh Đai Cấp 2", color: "#083d75", state: "locked",
+          summary: "", cats: {}
+        },
+        {
+          id: "cap3", name: "Cap 3", vn: "Thanh Đai Cấp 3", color: "#083d75", state: "locked",
+          summary: "", cats: {}
+        },
+        {
+          id: "yellow", name: "Yellow", vn: "Hoàng Đai", color: "#ffb81c", state: "locked",
+          summary: "", cats: {}
+        },
+        {
+          id: "dang1", name: "Yellow 1st Dang", vn: "Hoàng Đai 1 Đẳng", color: "#ffb81c", state: "locked",
+          summary: "", cats: {}
+        }
+      ];
+
+      var TESTS = [
+        { name: "Mini-Test 3 — Falls & Rolls", date: "Next · in class", sub: "Front fall, back fall, side fall. Practice at home on a soft mat!", badge: "SOON", cls: "sb-sky", stars: "" },
+        { name: "Mini-Test 2 — Hand Techniques", date: "Nov 28, 2026", sub: "Straight punch & hook punch — good power, keep your guard up.", badge: "8/10", cls: "sb-sun", stars: "★★★★☆" },
+        { name: "Mini-Test 1 — Stances", date: "Nov 14, 2026", sub: "Middle stance & front stance — strong and steady. Well done!", badge: "9/10", cls: "sb-green", stars: "★★★★★" },
+        { name: "Sky-Blue Belt Test", date: "October 2026", sub: "Passed! Sky Blue is the first belt — Noah earned it.", badge: "PASS", cls: "sb-green", stars: "★★★★★" }
+      ];
+
+      var PAYMENTS = [
+        { name: "Vovinam Uniform (Vo Phuc)", sub: "One-time · $60 · in stock at the center", amt: "$60", tag: "NOT PAID", cls: "due", pay: true },
+        { name: "December Tuition", sub: "Mecca Center program · paid Dec 1, 2026", amt: "$120", tag: "PAID ✓", cls: "paid" },
+        { name: "November Tuition", sub: "Mecca Center program · paid Nov 3, 2026", amt: "$120", tag: "PAID ✓", cls: "paid" }
+      ];
+      var UNIFORM_PAY_URL = "https://square.link/u/uJ09NVUF";
+
+      /* ================= HELPERS ================= */
+      function $(id) { return document.getElementById(id); }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast"); t.textContent = msg; t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+      function statusPill(s) {
+        if (s === "done") return '<span class="pill done">✓ Learned</span>';
+        if (s === "doing") return '<span class="pill doing">Learning…</span>';
+        return '<span class="pill todo">Not started</span>';
+      }
+
+      /* ================= LOGIN ================= */
+      $("login-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var u = $("username").value.trim(), p = $("password").value.trim();
+        if (!u || !p) { $("login-err").style.display = "block"; return; }
+        $("login-err").style.display = "none";
+        $("screen-login").classList.remove("active");
+        $("screen-main").classList.add("active");
+        window.scrollTo(0, 0);
+        toast("Welcome back, Noah! 👋");
+      });
+      $("logout-btn").addEventListener("click", function () {
+        $("screen-main").classList.remove("active");
+        $("screen-login").classList.add("active");
+        window.scrollTo(0, 0);
+      });
+
+      /* ================= TABS ================= */
+      var tabBtns = document.querySelectorAll(".tabbtn");
+      tabBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          tabBtns.forEach(function (x) { x.classList.remove("on"); });
+          b.classList.add("on");
+          document.querySelectorAll(".tabpane").forEach(function (p) { p.classList.remove("active"); });
+          $("pane-" + b.getAttribute("data-tab")).classList.add("active");
+          window.scrollTo(0, 0);
+        });
+      });
+      function goTab(name) {
+        tabBtns.forEach(function (x) { x.classList.toggle("on", x.getAttribute("data-tab") === name); });
+        document.querySelectorAll(".tabpane").forEach(function (p) { p.classList.remove("active"); });
+        $("pane-" + name).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      /* ================= HOME ================= */
+      function certSVG(state) {
+        var seal = state === "earned" ? "#e8a812" : state === "doing" ? "#0b63b8" : "#b9c6d4";
+        var check = state === "earned"
+          ? '<path d="M38.9 29.7 l2.1 2.1 3.7-4.1" stroke="#fff" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+          : "";
+        return '<svg viewBox="0 0 56 44" aria-hidden="true">' +
+          '<rect x="2" y="3" width="52" height="38" rx="3" fill="var(--surface)" stroke="var(--line)" stroke-width="1.6"/>' +
+          '<rect x="5.5" y="6.5" width="45" height="31" rx="2" fill="none" stroke="var(--line)"/>' +
+          '<rect x="10" y="12" width="23" height="3.4" rx="1.7" fill="var(--muted)" opacity=".55"/>' +
+          '<rect x="10" y="19" width="29" height="2.6" rx="1.3" fill="var(--muted)" opacity=".35"/>' +
+          '<rect x="10" y="24.5" width="25" height="2.6" rx="1.3" fill="var(--muted)" opacity=".35"/>' +
+          '<path d="M39.2 33.5 l-1.7 6.2 4.2-2.5 4.2 2.5 -1.7-6.2z" fill="' + seal + '" opacity=".85"/>' +
+          '<circle cx="41.7" cy="29.8" r="6" fill="' + seal + '"/>' + check + "</svg>";
+      }
+      (function buildJourney() {
+        /* Staircase steps listed TOP → BOTTOM so the stairs climb upward:
+           bottom step = Sky Blue (first belt), top step = Yellow Belt 1st Dang.
+           Every step shows its drawn belt (color + stripes) and its certificate. */
+        var steps = [
+          { name: "Yellow 1st Dang (Black Belt equivalent)", desc: "Yellow belt · 1 red stripe · Top of the stairs", color: "#ffb81c", word: "#8a5a00", stripes: 1, sc: "red", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Yellow", desc: "Plain yellow belt — no stripe", color: "#ffb81c", word: "#8a5a00", stripes: 0, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Cap 3", desc: "Dark-blue belt · 3 yellow stripes", color: "#083d75", word: "#ffd94d", stripes: 3, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Cap 2", desc: "Dark-blue belt · 2 yellow stripes", color: "#083d75", word: "#ffd94d", stripes: 2, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Cap 1", desc: "Dark-blue belt · 1 yellow stripe", color: "#083d75", word: "#ffd94d", stripes: 1, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Dark Blue", desc: "Plain dark-blue belt — no stripe", color: "#0b63b8", word: "#ffd94d", stripes: 0, sc: "", state: "now", cert: "doing", status: "Noah is here ⭐", clbl: "Certificate in progress" },
+          { name: "Sky Blue", desc: "The first belt", color: "#7ec3ee", word: "#0b4d86", stripes: 0, sc: "", state: "done", cert: "earned", status: "✓ Passed", clbl: "Certificate earned ✓" }
+        ];
+        var html = '<div class="stairs-top">▲ TOP</div>';
+        html += steps.map(function (s, i) {
+          var num = steps.length - i;
+          var indent = (steps.length - 1 - i) * 12;
+          var stripes = "";
+          if (s.stripes > 0) {
+            stripes = '<span class="stripes">';
+            for (var j = 0; j < s.stripes; j++) stripes += '<i class="' + s.sc + '"></i>';
+            stripes += "</span>";
+          }
+          return '<div class="stair ' + s.state + '" style="--in:' + indent + 'px">' +
+            '<div class="stair-head"><span class="step-no">' + num + "</span>" +
+            '<span class="stair-name">' + s.name + '<span class="desc">' + s.desc + "</span></span>" +
+            '<span class="stair-status">' + s.status + "</span></div>" +
+            '<div class="stair-body">' +
+            '<div class="belt-bar" style="background:' + s.color + '">' +
+            (s.state === "done" ? '<span class="tick">✓</span>' : "") +
+            '<span class="belt-word" style="color:' + s.word + '">VOVINAM</span>' + stripes + "</div>" +
+            '<div class="cert ' + s.cert + '">' + certSVG(s.cert) + '<span class="c-lbl">' + s.clbl + "</span></div>" +
+            "</div></div>";
+        }).join("");
+        $("belt-journey").innerHTML = html;
+      })();
+
+      function beltProgress(belt) {
+        var total = 0, done = 0;
+        Object.keys(belt.cats).forEach(function (k) {
+          belt.cats[k].forEach(function (t) { total++; if (t[2] === "done") done++; });
+        });
+        return { total: total, done: done, pct: total ? Math.round(done / total * 100) : 0 };
+      }
+      var blue = BELTS[1], bp = beltProgress(blue);
+      $("ring-prog").style.strokeDashoffset = (238.7 * (1 - bp.pct / 100)).toFixed(1);
+      $("ring-text").textContent = bp.pct + "%";
+      $("ring-caption").innerHTML = "Dark Blue Belt: <strong>" + bp.done + " of " + bp.total + " techniques learned</strong>. " +
+        "Keep going — finish them all to be ready for the belt test at the end of December!";
+
+      /* ================= BELT TAB ================= */
+      var currentBelt = "blue";
+      function renderBeltTabs() {
+        $("belt-tabs").innerHTML = BELTS.map(function (b) {
+          return '<button class="belt-tab' + (b.id === currentBelt ? " on" : "") + (b.state === "locked" ? " locked" : "") +
+            '" data-belt="' + b.id + '"><span class="sw" style="background:' + b.color + '"></span>' + b.name +
+            (b.state === "done" ? " ✓" : "") + (b.state === "locked" ? " 🔒" : "") + "</button>";
+        }).join("");
+        document.querySelectorAll(".belt-tab").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var b = BELTS.find(function (x) { return x.id === btn.getAttribute("data-belt"); });
+            if (b.state === "locked") { toast("🔒 " + b.name + " unlocks after the Dark Blue Belt test."); return; }
+            currentBelt = b.id; renderBeltTabs(); renderCats();
+          });
+        });
+      }
+      function renderCats() {
+        var belt = BELTS.find(function (x) { return x.id === currentBelt; });
+        $("belt-summary").textContent = belt.summary;
+        var html = "";
+        CATEGORIES.forEach(function (cat, ci) {
+          var list = belt.cats[cat.id];
+          if (!list || !list.length) return;
+          var done = list.filter(function (t) { return t[2] === "done"; }).length;
+          var pct = Math.round(done / list.length * 100);
+          html += '<div class="cat' + (ci === 0 ? " open" : "") + '">';
+          html += '<button class="cat-head" data-cat="' + cat.id + '">' +
+            '<span class="cat-tile" style="background:' + cat.color + '">' + cat.tag + "</span>" +
+            '<span class="cat-name">' + cat.en + '<span class="ar">' + cat.ar + "</span></span>" +
+            '<span class="cat-meta"><span class="frac">' + done + "/" + list.length + ' learned</span>' +
+            '<span class="mini-bar"><i style="width:' + pct + '%"></i></span></span>' +
+            '<span class="chev">›</span></button>';
+          html += '<div class="cat-body">';
+          list.forEach(function (t) {
+            html += '<button class="tech" data-name="' + t[0].replace(/"/g, "&quot;") + '" data-sub="' + t[1].replace(/"/g, "&quot;") + '" data-cat="' + cat.en + '">' +
+              '<span class="play' + (t[2] === "todo" ? " locked" : "") + '"></span>' +
+              '<span><span class="t-name">' + t[0] + '</span><br /><span class="t-sub">' + t[1] + "</span></span>" +
+              statusPill(t[2]) + "</button>";
+          });
+          html += "</div></div>";
+        });
+        $("cat-list").innerHTML = html;
+        document.querySelectorAll(".cat-head").forEach(function (h) {
+          h.addEventListener("click", function () { h.parentElement.classList.toggle("open"); });
+        });
+        document.querySelectorAll(".tech").forEach(function (el) {
+          el.addEventListener("click", function () {
+            openVideo(el.getAttribute("data-name"), el.getAttribute("data-sub"), el.getAttribute("data-cat"));
+          });
+        });
+      }
+      renderBeltTabs();
+      renderCats();
+
+      /* ================= TESTS TAB ================= */
+      $("test-list").innerHTML = TESTS.map(function (t) {
+        return '<div class="test-row"><div class="score-badge ' + t.cls + '"><span>' + t.badge + "</span></div>" +
+          '<div><div class="t-name">' + t.name + '</div><div class="t-sub">' + t.date + " · " + t.sub + "</div>" +
+          (t.stars ? '<div class="stars">' + t.stars + "</div>" : "") + "</div></div>";
+      }).join("");
+
+      /* ================= PAYMENTS TAB ================= */
+      $("pay-list").innerHTML = PAYMENTS.map(function (p) {
+        var h = '<div class="pay-row"><div><div class="t-name">' + p.name + '</div><div class="t-sub">' + p.sub + "</div></div>" +
+          '<span class="amt" style="margin-left:auto;">' + p.amt + '</span><span class="tag ' + p.cls + '">' + p.tag + "</span></div>";
+        if (p.pay) {
+          h += '<a class="btn-pay" href="' + UNIFORM_PAY_URL + '" target="_blank" rel="noopener" style="margin:-.2rem 0 1rem;">Pay the Uniform — $60 💳</a>';
+        }
+        return h;
+      }).join("");
+
+      /* ================= VIDEO MODAL ================= */
+      function openVideo(name, sub, cat) {
+        $("modal-title").textContent = name;
+        $("modal-desc").textContent = cat + " · " + sub + ". The coach's short video for this technique will be added here — watch it, then practice slowly and safely.";
+        $("video-modal").classList.add("open");
+      }
+      $("modal-close").addEventListener("click", function () { $("video-modal").classList.remove("open"); });
+      $("video-modal").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
+      $("next-tech-btn").addEventListener("click", function () {
+        openVideo("Đá Tạt — Side Kick", "Leg Techniques", "Leg Techniques");
+      });
+      var alertPreview = $("home-alert-preview");
+      if (alertPreview) alertPreview.addEventListener("click", function () { goTab("alerts"); });
+
+      /* ================= PHOTO PLACEHOLDER ================= */
+      $("photo-btn").addEventListener("click", function () { $("photo-input").click(); });
+      $("photo-input").addEventListener("change", function () {
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          $("avatar-img").src = r.result;
+          $("avatar").classList.add("has-photo");
+          toast("Photo added! 📸 (demo — it stays on this device only)");
+        };
+        r.readAsDataURL(f);
+      });
+    </script>
+      <script>
+      /* ================= PWA: account link + install hint + service worker ================= */
+      (function () {
+        /* ---- Account link: ?athlete=<username> or #/athlete/<username> ----
+           Pre-fills the login username so each family opens THEIR athlete's
+           account link (e.g. index.html?athlete=noah.usavvf). */
+        var athlete = null;
+        try {
+          var q = new URLSearchParams(window.location.search);
+          if (q.get("athlete")) athlete = q.get("athlete");
+        } catch (e) { /* older browser: fall through to hash parsing */ }
+        if (!athlete) {
+          var m = window.location.hash.match(/#\/athlete\/([^\/?#&]+)/);
+          if (m) {
+            try { athlete = decodeURIComponent(m[1]); } catch (e) { athlete = m[1]; }
+          }
+        }
+        if (athlete) {
+          athlete = athlete.trim().replace(/[^A-Za-z0-9._-]/g, "");
+          var u = document.getElementById("username");
+          var p = document.getElementById("password");
+          if (u && athlete) {
+            u.value = athlete;
+            /* A real account link was used: clear the demo's pre-filled
+               password so the family types their own. */
+            if (p && p.value === "champion") p.value = "";
+            if (p) { try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); } }
+          }
+        }
+
+        /* ---- Install hint bar (hidden once the app is installed) ---- */
+        var bar = document.getElementById("install-hint");
+        var txt = document.getElementById("install-hint-text");
+        var standalone =
+          (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+          window.navigator.standalone === true;
+        if (bar && txt && !standalone) {
+          var ua = navigator.userAgent || "";
+          var isIOS =
+            /iphone|ipad|ipod/i.test(ua) ||
+            (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+          var isAndroid = /android/i.test(ua);
+          if (isIOS) {
+            txt.textContent = "📲 Add to Home Screen: Share → Add to Home Screen";
+            bar.hidden = false;
+          } else if (isAndroid) {
+            txt.textContent = "📲 Install: menu ⋮ → Install app / Add to Home screen";
+            bar.hidden = false;
+          }
+        }
+        var closeBtn = document.getElementById("install-hint-close");
+        if (closeBtn && bar) {
+          closeBtn.addEventListener("click", function () { bar.hidden = true; });
+        }
+
+        /* ---- Service worker (offline open + installability) ---- */
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", function () {
+            navigator.serviceWorker.register("sw.js").catch(function () { /* http or unsupported: app still works online */ });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
