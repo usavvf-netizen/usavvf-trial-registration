@@ -1,0 +1,17 @@
+{
+  "name": "USAVVF Athletes",
+  "short_name": "USAVVF",
+  "description": "USAVVF athlete accounts — belts, techniques, tests and payments.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#052c57",
+  "theme_color": "#052c57",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
