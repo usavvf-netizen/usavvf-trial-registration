@@ -544,17 +544,17 @@
             <form class="login-form" id="login-form">
               <div class="field">
                 <label for="username">Username</label>
-                <input id="username" type="text" autocomplete="username" value="noah.usavvf" />
+                <input id="username" type="text" autocomplete="username" placeholder="firstname.usavvf" />
               </div>
               <div class="field">
                 <label for="password">Password</label>
-                <input id="password" type="password" autocomplete="current-password" value="champion" />
+                <input id="password" type="password" autocomplete="current-password" />
               </div>
               <button class="btn-main" type="submit">Log In →</button>
               <p class="login-err" id="login-err">Please type your username and password.</p>
               <div class="demo-hint">
                 <strong>One login for the whole family</strong> — parent and child use the <strong>same username &amp; password</strong> for this athlete. No separate parent account to remember.<br />
-                Try: <code>noah.usavvf</code> / <code>champion</code> (any password works in this demo).
+                Use the username &amp; password Coach Redouane gave your family.
               </div>
               <div class="shared-note"><span>👨‍👦</span><span>Same account on Mom/Dad's phone and the child's tablet — progress, videos and messages from the federation appear in both places.</span></div>
             </form>
@@ -566,16 +566,16 @@
           <div class="topbar">
             <div class="topbar-row">
               <div class="avatar-wrap">
-                <div class="avatar" id="avatar"><span id="avatar-initials">N</span><img id="avatar-img" alt="Athlete photo" /></div>
+                <div class="avatar" id="avatar"><span id="avatar-initials">A</span><img id="avatar-img" alt="Athlete photo" /></div>
                 <button class="cam-badge" id="photo-btn" aria-label="Add athlete photo" title="Add photo">
                   <svg viewBox="0 0 24 24" fill="none"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#10263f"/><circle cx="12" cy="13" r="3.4" fill="#ffb81c"/></svg>
                 </button>
                 <input type="file" id="photo-input" accept="image/*" hidden />
               </div>
               <div>
-                <h2 id="athlete-name">Noah</h2>
-                <div class="sub">Mecca Center · K–4th Grade Group</div>
-                <span class="id-chip">ATHLETE ID · USAVVF-0001</span>
+                <h2 id="athlete-name">Athlete</h2>
+                <div class="sub" id="athlete-group">Mecca Center</div>
+                <span class="id-chip" id="athlete-id">ATHLETE ID · —</span>
               </div>
               <button class="logout" id="logout-btn">Log out</button>
             </div>
@@ -600,30 +600,29 @@
               </div>
 
               <div class="card">
-                <h3>🗓️ What's Next for Noah <span class="ar">3 simple steps</span></h3>
+                <h3>🗓️ What's Next for <span id="next-name">You</span> <span class="ar">3 simple steps</span></h3>
                 <ol class="steps">
-                  <li class="now"><span class="step-num">1</span><div class="step-body"><strong>Learn 3 techniques this week</strong><span>Side Kick · Back Fall · Inside Block — tap My Belt below to watch each video.</span></div></li>
-                  <li><span class="step-num">2</span><div class="step-body"><strong>Mini-Test 3 — in class</strong><span>Falls &amp; Rolls only. No surprises: it's the 3 falls listed in My Tests.</span></div></li>
-                  <li><span class="step-num">3</span><div class="step-body"><strong>Dark Blue Belt Test — end of December</strong><span>When every technique says ✓ Learned and all mini-tests are passed, Noah is ready.</span></div></li>
+                  <li class="now"><span class="step-num">1</span><div class="step-body"><strong>Start your first techniques in My Belt</strong><span>Tap any technique to watch the coach's video, then practice slowly at home.</span></div></li>
+                  <li><span class="step-num">2</span><div class="step-body"><strong>Mini-tests in class every 2 weeks</strong><span>Your coach checks a few techniques at a time — no surprises, they're all listed in My Tests.</span></div></li>
+                  <li><span class="step-num">3</span><div class="step-body"><strong>Dark Blue Belt Test — end of December</strong><span>When every technique says ✓ Learned and all mini-tests are passed, you're ready.</span></div></li>
                 </ol>
               </div>
 
               <div class="card">
-                <h3>✅ What Noah Needs to Pass the Dark Blue Belt</h3>
-                <ul class="need-list">
-                  <li><span class="ic ok">✓</span><span><strong>Stances &amp; basics</strong> — done</span></li>
-                  <li><span class="ic wait">•</span><span><strong>3 techniques left to finish</strong> — Side Kick, Back Fall, Inside Block (see step 1)</span></li>
-                  <li><span class="ic wait">•</span><span><strong>1 mini-test left</strong> — Mini-Test 3, Falls &amp; Rolls</span></li>
-                  <li><span class="ic ok">✓</span><span><strong>Uniform</strong> — order below so it's ready for test day</span></li>
+                <h3>✅ What <span id="needs-name">You</span> Need to Pass the Dark Blue Belt</h3>
+                <ul class="need-list" id="needs-list">
+                  <li><span class="ic wait">•</span><span><strong>26 techniques to learn</strong> — start in My Belt</span></li>
+                  <li><span class="ic wait">•</span><span><strong>3 mini-tests to pass</strong> — one in class every 2 weeks</span></li>
+                  <li><span class="ic wait">•</span><span><strong>Uniform</strong> — $60, see Payments</span></li>
                 </ul>
                 <p style="margin:.7rem 0 0; color:var(--muted); font-weight:700; font-size:.88rem; line-height:1.5;">Parents: that's it. If this list is all ✓, your child is ready — nothing hidden.</p>
               </div>
 
               <div class="stat-grid">
-                <div class="stat sun"><div class="big" id="stat-stars">★ 14</div><div class="lbl">Stars earned</div></div>
-                <div class="stat green"><div class="big" id="stat-tests">2 / 3</div><div class="lbl">Mini-tests passed</div></div>
-                <div class="stat sky"><div class="big">Tue · Thu</div><div class="lbl">Next class 3:45–4:45 PM</div></div>
-                <div class="stat red"><div class="big">$60</div><div class="lbl">Uniform — not paid yet</div></div>
+                <div class="stat sun"><div class="big" id="stat-stars">★ 0</div><div class="lbl">Stars earned</div></div>
+                <div class="stat green"><div class="big" id="stat-tests">0 / 3</div><div class="lbl">Mini-tests passed</div></div>
+                <div class="stat sky"><div class="big">Tue · Thu</div><div class="lbl" id="stat-class-lbl">Next class</div></div>
+                <div class="stat red"><div class="big">$60</div><div class="lbl" id="stat-uniform-lbl">Uniform</div></div>
               </div>
 
               <div class="card">
@@ -631,8 +630,8 @@
                 <button class="next-tech" id="next-tech-btn">
                   <span class="thumb"></span>
                   <span>
-                    <span class="t-name" id="next-tech-name">Đá Tạt — Side Kick</span><br />
-                    <span class="t-cat" id="next-tech-cat">Leg Techniques · Watch the coach's video</span>
+                    <span class="t-name" id="next-tech-name">SB-01 · Trung Bình Tấn — Middle Stance</span><br />
+                    <span class="t-cat" id="next-tech-cat">Stances · Watch the coach's video</span>
                   </span>
                   <span class="chev">›</span>
                 </button>
@@ -640,12 +639,12 @@
 
               <div class="card">
                 <h3>📣 Coach's Note</h3>
-                <p style="margin:0; line-height:1.55;">Great work this week, Noah! Practice your <strong>falls (Ngã)</strong> at home on a soft mat — the next mini-test is coming soon. Belt test at the end of December. 💪</p>
+                <p style="margin:0; line-height:1.55;" id="coach-note">Welcome to the USAVVF family! I'm Coach Redouane. Start with your first techniques in <strong>My Belt</strong>, practice a little at home, and I'll see you in class at Mecca Center. Let's climb the belt stairs together! 💪</p>
               </div>
 
               <button class="card" id="home-alert-preview" style="width:100%; text-align:left; cursor:pointer; font:inherit; color:inherit;">
                 <h3>🔔 Latest Message <span class="ar">Tap to see all →</span></h3>
-                <p style="margin:0; line-height:1.55;"><strong>Class reminder:</strong> Tuesday 3:45 PM at Mecca Center. Please bring your uniform. <span style="color:var(--muted); font-weight:700;">· From USAVVF Admin · Today</span></p>
+                <p style="margin:0; line-height:1.55;"><strong>Class reminder:</strong> Tuesday &amp; Thursday <span id="home-class-time">3:45 PM</span> at Mecca Center. Please bring your uniform. <span style="color:var(--muted); font-weight:700;">· From USAVVF Admin · Today</span></p>
               </button>
             </div>
           </div>
@@ -672,8 +671,8 @@
                   <svg class="ring" viewBox="0 0 92 92">
                     <circle class="track" cx="46" cy="46" r="38" fill="none" stroke-width="10" />
                     <circle class="prog" cx="46" cy="46" r="38" fill="none" stroke-width="10"
-                      stroke-dasharray="238.7" stroke-dashoffset="76.4" transform="rotate(-90 46 46)" style="stroke:var(--sun)" />
-                    <text x="46" y="52" text-anchor="middle" font-size="19">68%</text>
+                      stroke-dasharray="238.7" stroke-dashoffset="238.7" transform="rotate(-90 46 46)" style="stroke:var(--sun)" />
+                    <text x="46" y="52" text-anchor="middle" font-size="19">0%</text>
                   </svg>
                   <p>Mini-tests every <strong>2 weeks</strong> check a few techniques at a time. Finish them all and you're ready for the <strong>Dark Blue Belt test — end of December</strong>.</p>
                 </div>
@@ -687,10 +686,8 @@
             <div class="content">
               <h2 style="margin:.2rem 0 .7rem; font-size:1.35rem;">Messages 🔔</h2>
               <div class="parent-tip"><strong>How this works:</strong> when the federation or the coach sends a message, it arrives <strong>here instantly</strong> — on the parent's phone and the child's device, because you share the same login. No group chats to search through.</div>
-              <div class="notif unread"><div class="notif-ic">🥋</div><div><div class="n-title">Class reminder — Tuesday 3:45 PM</div><div class="n-body">Mecca Center, K–4th group. Please bring your uniform and water bottle.</div><div class="n-time">USAVVF Admin · Today</div></div></div>
-              <div class="notif unread"><div class="notif-ic">🏅</div><div><div class="n-title">Mini-Test 3 is coming</div><div class="n-body">Falls &amp; Rolls only: Front Fall, Back Fall, Side Fall. The 3 videos are in My Belt → Falls &amp; Rolls.</div><div class="n-time">Coach Redouane · Yesterday</div></div></div>
+              <div class="notif unread"><div class="notif-ic">🥋</div><div><div class="n-title" id="notif-class-title">Class reminder — Tuesday &amp; Thursday 3:45 PM</div><div class="n-body" id="notif-class-body">Mecca Center, K–4th group. Please bring your uniform and water bottle.</div><div class="n-time">USAVVF Admin · Today</div></div></div>
               <div class="notif"><div class="notif-ic">👕</div><div><div class="n-title">Uniforms are in stock</div><div class="n-body">Pay $60 in the Payments tab and pick up the uniform at the start of any class.</div><div class="n-time">USAVVF Admin · Dec 1</div></div></div>
-              <div class="notif"><div class="notif-ic">🎉</div><div><div class="n-title">Well done on Mini-Test 2 — 8/10!</div><div class="n-body">Great power on the hook punch. Keep your guard up — see the full note in My Tests.</div><div class="n-time">Coach Redouane · Nov 28</div></div></div>
               <p style="color:var(--muted); font-weight:700; font-size:.88rem; line-height:1.55; text-align:center; margin:.4rem 0 0;">In the live app these also arrive as a phone notification,<br />even when the app is closed.</p>
             </div>
           </div>
@@ -703,7 +700,7 @@
               <div class="card">
                 <h3>👕 My Uniform</h3>
                 <p style="margin:0 0 .4rem; line-height:1.55;">Vovinam uniform (Vo Phuc) — <strong>$60</strong>, in stock at the center. Pick it up at the beginning of any class once it's paid.</p>
-                <p style="margin:0; color:var(--muted); font-weight:700;">Size: Child M · Status: <span style="color:var(--red);">Not paid yet</span></p>
+                <p style="margin:0; color:var(--muted); font-weight:700;">Status: <span id="uniform-status">—</span></p>
               </div>
             </div>
           </div>
@@ -725,7 +722,7 @@
             <button class="tabbtn" data-tab="alerts">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
               Messages
-              <span class="badge">2</span>
+              <span class="badge">1</span>
             </button>
             <button class="tabbtn" data-tab="pay">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
@@ -749,7 +746,7 @@
         </ul>
         <div class="note">
           <strong>Ideas borrowed from digital platforms:</strong> belt-promotion tracking like taekwondo club apps (Rakin), a clean club dashboard like DojoDesk, and direct-to-family messaging like MyDojang &amp; TeamSnap — but stripped down on purpose: no feeds, no clutter, just <strong>what's next, what to practice, and what the coach said</strong>, built around USAVVF's own belt program.
-          This version is a <strong>clickable demo with one sample athlete</strong>; live push notifications and real accounts come with the server version, once approved.
+          Every athlete has a <strong>real account</strong> — sign in with the username &amp; password Coach Redouane gave your family.
         </div>
       </aside>
     </div>
@@ -774,7 +771,7 @@
     <div class="toast" id="toast"></div>
 
     <script>
-      /* ================= DATA (sample athlete — demo) ================= */
+      /* ================= DATA ================= */
       var CATEGORIES = [
         { id: "stances",  en: "Stances",            ar: "الوضعيات",            color: "#0b63b8", tag: "TẤN" },
         { id: "basics",   en: "Basic Techniques",   ar: "التقنيات الأساسية",   color: "#7c4dff", tag: "CƠ BẢN" },
@@ -792,31 +789,31 @@
       /* status: done = learned, doing = in progress, todo = not started */
       var BELTS = [
         {
-          id: "skyblue", name: "Sky-Blue Belt", vn: "Lam Đai", color: "#7ec3ee", state: "done",
-          summary: "Finished! 🎉 Noah passed the Sky-Blue test — every technique below is learned.",
+          id: "skyblue", name: "Sky-Blue Belt", vn: "Lam Đai", color: "#7ec3ee", state: "now",
+          summary: "Your first belt program — the Sky-Blue techniques. Tap a group, then tap any technique to watch the coach's video for it.",
           cats: {
-            stances: [["Trung Bình Tấn", "Middle stance", "done"], ["Đinh Tấn", "Front stance", "done"]],
-            basics:  [["Nghiêm Lễ", "Vovinam salute", "done"], ["Bái Tổ", "Bow to the founder", "done"]],
-            hands:   [["Đấm Thẳng", "Straight punch", "done"]],
-            falls:   [["Ngã Trước", "Front fall", "done"]],
-            philo:   [["10 Principles — Part 1", "The first five principles", "done"]]
+            stances: [["Trung Bình Tấn", "Middle stance", "todo"], ["Đinh Tấn", "Front stance", "todo"]],
+            basics:  [["Nghiêm Lễ", "Vovinam salute", "todo"], ["Bái Tổ", "Bow to the founder", "todo"]],
+            hands:   [["Đấm Thẳng", "Straight punch", "todo"]],
+            falls:   [["Ngã Trước", "Front fall", "todo"]],
+            philo:   [["10 Principles — Part 1", "The first five principles", "todo"]]
           }
         },
         {
           id: "blue", name: "Dark Blue Belt", vn: "Thanh Đai", color: "#0b63b8", state: "now",
-          summary: "Noah's current belt. Tap a group, then tap any technique to watch the coach's video for it.",
+          summary: "The next step after Sky Blue. Tap a group, then tap any technique to watch the coach's video for it.",
           cats: {
-            stances: [["Trung Bình Tấn", "Middle stance — review", "done"], ["Đinh Tấn", "Front stance — review", "done"], ["Xà Tấn", "Side / snake stance", "doing"], ["Hạc Tấn", "Crane stance (one leg)", "todo"]],
-            basics:  [["Nghiêm Lễ", "Vovinam salute", "done"], ["Đứng Nghiêm", "Attention position", "done"], ["Di Chuyển Tấn", "Moving between stances", "doing"]],
-            hands:   [["Đấm Thẳng", "Straight punch", "done"], ["Đấm Móc", "Hook punch", "doing"], ["Đấm Thấp", "Low punch", "todo"], ["Chém Cạnh Tay", "Knife-hand strike", "todo"]],
-            legs:    [["Đá Thẳng", "Front kick", "done"], ["Đá Tạt", "Side kick", "doing"], ["Đá Vòng Cầu", "Roundhouse kick", "todo"], ["Đá Hậu", "Back kick", "todo"]],
-            falls:   [["Ngã Trước", "Front fall", "done"], ["Ngã Sau", "Back fall", "doing"], ["Ngã Nghiêng", "Side fall", "todo"], ["Lộn Trước", "Forward roll", "todo"]],
-            defense: [["Gạt Ngoài", "Outside block", "done"], ["Gạt Trong", "Inside block", "doing"], ["Gạt Trên", "High block", "todo"], ["Gạt Dưới", "Low block", "todo"]],
-            locks:   [["Khóa Cổ Tay 1", "Wrist lock No. 1", "doing"], ["Khóa Cổ Tay 2", "Wrist lock No. 2", "todo"], ["Bẻ Tay", "Arm lock basics", "todo"]],
-            attack:  [["Đấm Phối Hợp 1–2", "Jab–cross combination", "doing"], ["Đá + Đấm", "Kick–punch combination", "todo"]],
-            forms:   [["Quay Quyền", "Quay Quyen form", "doing"], ["Tchinluc 1", "Strategy form No. 1", "todo"], ["Tchinluc 2", "Strategy form No. 2", "todo"]],
-            philo:   [["10 Principles — Part 2", "Principles 6 to 10", "doing"], ["Vovinam Spirit", "Respect, discipline, helping others", "todo"]],
-            fitness: [["Push-ups × 15", "Strength", "done"], ["Sprint 30 m", "Speed", "doing"], ["Run 800 m", "Endurance", "todo"], ["Splits Stretch", "Flexibility", "doing"], ["Ladder Drills", "Agility & coordination", "todo"]]
+            stances: [["Trung Bình Tấn", "Middle stance — review", "todo"], ["Đinh Tấn", "Front stance — review", "todo"], ["Xà Tấn", "Side / snake stance", "todo"], ["Hạc Tấn", "Crane stance (one leg)", "todo"]],
+            basics:  [["Nghiêm Lễ", "Vovinam salute", "todo"], ["Đứng Nghiêm", "Attention position", "todo"], ["Di Chuyển Tấn", "Moving between stances", "todo"]],
+            hands:   [["Đấm Thẳng", "Straight punch", "todo"], ["Đấm Móc", "Hook punch", "todo"], ["Đấm Thấp", "Low punch", "todo"], ["Chém Cạnh Tay", "Knife-hand strike", "todo"]],
+            legs:    [["Đá Thẳng", "Front kick", "todo"], ["Đá Tạt", "Side kick", "todo"], ["Đá Vòng Cầu", "Roundhouse kick", "todo"], ["Đá Hậu", "Back kick", "todo"]],
+            falls:   [["Ngã Trước", "Front fall", "todo"], ["Ngã Sau", "Back fall", "todo"], ["Ngã Nghiêng", "Side fall", "todo"], ["Lộn Trước", "Forward roll", "todo"]],
+            defense: [["Gạt Ngoài", "Outside block", "todo"], ["Gạt Trong", "Inside block", "todo"], ["Gạt Trên", "High block", "todo"], ["Gạt Dưới", "Low block", "todo"]],
+            locks:   [["Khóa Cổ Tay 1", "Wrist lock No. 1", "todo"], ["Khóa Cổ Tay 2", "Wrist lock No. 2", "todo"], ["Bẻ Tay", "Arm lock basics", "todo"]],
+            attack:  [["Đấm Phối Hợp 1–2", "Jab–cross combination", "todo"], ["Đá + Đấm", "Kick–punch combination", "todo"]],
+            forms:   [["Quay Quyền", "Quay Quyen form", "todo"], ["Tchinluc 1", "Strategy form No. 1", "todo"], ["Tchinluc 2", "Strategy form No. 2", "todo"]],
+            philo:   [["10 Principles — Part 2", "Principles 6 to 10", "todo"], ["Vovinam Spirit", "Respect, discipline, helping others", "todo"]],
+            fitness: [["Push-ups × 15", "Strength", "todo"], ["Sprint 30 m", "Speed", "todo"], ["Run 800 m", "Endurance", "todo"], ["Splits Stretch", "Flexibility", "todo"], ["Ladder Drills", "Agility & coordination", "todo"]]
           }
         },
         {
@@ -842,17 +839,12 @@
       ];
 
       var TESTS = [
-        { name: "Mini-Test 3 — Falls & Rolls", date: "Next · in class", sub: "Front fall, back fall, side fall. Practice at home on a soft mat!", badge: "SOON", cls: "sb-sky", stars: "" },
-        { name: "Mini-Test 2 — Hand Techniques", date: "Nov 28, 2026", sub: "Straight punch & hook punch — good power, keep your guard up.", badge: "8/10", cls: "sb-sun", stars: "★★★★☆" },
-        { name: "Mini-Test 1 — Stances", date: "Nov 14, 2026", sub: "Middle stance & front stance — strong and steady. Well done!", badge: "9/10", cls: "sb-green", stars: "★★★★★" },
-        { name: "Sky-Blue Belt Test", date: "October 2026", sub: "Passed! Sky Blue is the first belt — Noah earned it.", badge: "PASS", cls: "sb-green", stars: "★★★★★" }
+        { name: "Mini-Test — Stances & Basics", date: "In class · every 2 weeks", sub: "Your coach will announce the date in class. The techniques are all in My Belt.", badge: "SOON", cls: "sb-sky", stars: "" },
+        { name: "Mini-Test — Hand Techniques", date: "In class · every 2 weeks", sub: "Your coach will announce the date in class. The techniques are all in My Belt.", badge: "SOON", cls: "sb-sky", stars: "" },
+        { name: "Mini-Test — Falls & Rolls", date: "In class · every 2 weeks", sub: "Front fall, back fall, side fall. Practice at home on a soft mat!", badge: "SOON", cls: "sb-sky", stars: "" },
+        { name: "Dark Blue Belt Test", date: "End of December 2026", sub: "Learn all 26 techniques and pass the mini-tests to be ready.", badge: "DEC", cls: "sb-sun", stars: "" }
       ];
 
-      var PAYMENTS = [
-        { name: "Vovinam Uniform (Vo Phuc)", sub: "One-time · $60 · in stock at the center", amt: "$60", tag: "NOT PAID", cls: "due", pay: true },
-        { name: "December Tuition", sub: "Mecca Center program · paid Dec 1, 2026", amt: "$120", tag: "PAID ✓", cls: "paid" },
-        { name: "November Tuition", sub: "Mecca Center program · paid Nov 3, 2026", amt: "$120", tag: "PAID ✓", cls: "paid" }
-      ];
       var UNIFORM_PAY_URL = "https://square.link/u/uJ09NVUF";
 
       /* ================= HELPERS ================= */
@@ -869,16 +861,214 @@
         return '<span class="pill todo">Not started</span>';
       }
 
+      /* ================= ACCOUNTS (19 real accounts — hashes only, no plaintext) ================= */
+      var ACCOUNTS = {
+              "noah.usavvf": {
+                      "id": "USAVVF-0001",
+                      "name": "Noah",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "45abd0270a84a93c475caf384ff825e0073b949dd14f25e3112eb89328e2dbec"
+              },
+              "yusuf.usavvf": {
+                      "id": "USAVVF-0002",
+                      "name": "Yusuf",
+                      "group": "K-4th Grade",
+                      "uniformPaid": true,
+                      "passHash": "af89c42f52aeb014e532ee9ab5a193e1f9f3b0dc75aa54e241c2adb48408dd6c"
+              },
+              "ridwan.usavvf": {
+                      "id": "USAVVF-0003",
+                      "name": "Ridwan",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "b170f3670c5e8a1b1ddb5a3af91d440de308b3a74401fd9c1bebdfa7fd339066"
+              },
+              "sami.usavvf": {
+                      "id": "USAVVF-0004",
+                      "name": "Sami",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "3f45f1364481848f268ffad9d00f1448295cac1ddafb0687baa1f77f846c6fba"
+              },
+              "zaid.usavvf": {
+                      "id": "USAVVF-0005",
+                      "name": "Zaid",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "0fe5b211864ed1ad2d40ed1cfb97a4ad70ce9cc109d641850b0971cfd72c304f"
+              },
+              "sourour.usavvf": {
+                      "id": "USAVVF-0006",
+                      "name": "Sourour",
+                      "group": "K-4th Grade",
+                      "uniformPaid": true,
+                      "passHash": "98cd75e4c6d9c54f07f1449e6a439978347a97e3125d669bbbf0cef58dcf6c8f"
+              },
+              "rayan.usavvf": {
+                      "id": "USAVVF-0007",
+                      "name": "Rayan",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "8009a180d64f1636039c93ed4c198321a55c1904e9a4d072c981fc707595f282"
+              },
+              "muhammad.usavvf": {
+                      "id": "USAVVF-0008",
+                      "name": "Muhammad",
+                      "group": "K-4th Grade",
+                      "uniformPaid": true,
+                      "passHash": "5b2bca03efbf40c1f6f09cd2789a289dbce7551a5e8f9e36f98517212e46ab63"
+              },
+              "mahdi.usavvf": {
+                      "id": "USAVVF-0009",
+                      "name": "Mahdi",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "466a7aff9fb7a0a2b46cc69a542a52c0e89526d93ffcc63e9b2c3535f355afe0"
+              },
+              "hala.usavvf": {
+                      "id": "USAVVF-0010",
+                      "name": "Hala",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "c554315b6a0f39b520395b5348c176b3ea1bdad935eb94e52cdf8a4d87eba042"
+              },
+              "jude.usavvf": {
+                      "id": "USAVVF-0011",
+                      "name": "Jude",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "1ed593e51d63a0f3b6d63b86ce3824ebeb04eb8e591754daedcf2dacac849baf"
+              },
+              "youcef.usavvf": {
+                      "id": "USAVVF-0012",
+                      "name": "Youcef",
+                      "group": "K-4th Grade",
+                      "uniformPaid": true,
+                      "passHash": "e3c4ed9ef5bc79f57fa415f38886c04972f57d9c49d72fec09cadbdd07ea9017"
+              },
+              "faris.usavvf": {
+                      "id": "USAVVF-0013",
+                      "name": "Faris",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "d89596bb7fd7b013f1db4002c3874c0776940f5260ad224a4316f9eac462b13b"
+              },
+              "karim.usavvf": {
+                      "id": "USAVVF-0014",
+                      "name": "Karim",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "89acee824cfce7ce9f72fec0d449eaba5859604e99347e633e838a49dd96eb8f"
+              },
+              "ahmad.usavvf": {
+                      "id": "USAVVF-0015",
+                      "name": "Ahmad",
+                      "group": "Middle School",
+                      "uniformPaid": false,
+                      "passHash": "71610d9af7a8343b14edb162a17fd45094d0442790eea72fc9e0d7142113dba1"
+              },
+              "mouad.usavvf": {
+                      "id": "USAVVF-0016",
+                      "name": "Mouad",
+                      "group": "Middle School",
+                      "uniformPaid": true,
+                      "passHash": "98495e82c2377c72de6435858261f78077352a38da0e811243c0e0702fd51f9d"
+              },
+              "omar.usavvf": {
+                      "id": "USAVVF-0017",
+                      "name": "Omar",
+                      "group": "K-4th Grade",
+                      "uniformPaid": false,
+                      "passHash": "1b22e397877d6e1365074309150ffb4f136a6f99fda2a85dc053073fab233d3c"
+              },
+              "abdullah.usavvf": {
+                      "id": "USAVVF-0018",
+                      "name": "Abdullah",
+                      "group": "K-4th Grade",
+                      "uniformPaid": true,
+                      "passHash": "ef1003a3a05015980d433b29f2b036e862c8383e931144f280be6540ae6ace8a"
+              },
+              "ilyas.usavvf": {
+                      "id": "USAVVF-0019",
+                      "name": "Ilyas",
+                      "group": "Middle School",
+                      "uniformPaid": true,
+                      "passHash": "71aa501a3d4880cbf31d544f28edfc92dd9463af3cd32971e8c1ec57007748f6"
+              }
+      };
+
+      function sha256Hex(str) {
+        return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+          return Array.from(new Uint8Array(buf)).map(function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+        });
+      }
+
+      /* Fill the main screen with the signed-in athlete's real data.
+         Progress starts at zero for everyone: no CP marks exist yet. */
+      function applyAthlete(acct) {
+        var isMS = acct.group === "Middle School";
+        var classTime = isMS ? "4:30–5:30 PM" : "3:45–4:45 PM";
+        var classShort = isMS ? "4:30 PM" : "3:45 PM";
+        $("athlete-name").textContent = acct.name;
+        $("next-name").textContent = acct.name;
+        $("needs-name").textContent = acct.name;
+        $("avatar-initials").textContent = acct.name.charAt(0).toUpperCase();
+        $("athlete-id").textContent = "ATHLETE ID · " + acct.id;
+        $("athlete-group").textContent = "Mecca Center · " + (isMS ? "Middle School Group" : "K–4th Grade Group");
+        $("stat-class-lbl").textContent = "Next class " + classTime;
+        $("stat-stars").textContent = "★ 0";
+        $("stat-tests").textContent = "0 / 3";
+        $("stat-uniform-lbl").textContent = acct.uniformPaid ? "Uniform — Paid ✓" : "Uniform — not paid yet";
+        $("home-class-time").textContent = classShort;
+        $("notif-class-title").textContent = "Class reminder — Tuesday & Thursday " + classShort;
+        $("notif-class-body").textContent = "Mecca Center, " + (isMS ? "Middle School" : "K–4th") + " group. Please bring your uniform and water bottle.";
+        var needs = [
+          { ok: false, html: "<strong>26 techniques to learn</strong> — start in My Belt" },
+          { ok: false, html: "<strong>3 mini-tests to pass</strong> — one in class every 2 weeks" },
+          acct.uniformPaid
+            ? { ok: true, html: "<strong>Uniform</strong> — Paid ✓, ready for test day" }
+            : { ok: false, html: "<strong>Uniform</strong> — $60, not paid yet (see Payments)" }
+        ];
+        $("needs-list").innerHTML = needs.map(function (n) {
+          return '<li><span class="ic ' + (n.ok ? "ok" : "wait") + '">' + (n.ok ? "✓" : "•") + "</span><span>" + n.html + "</span></li>";
+        }).join("");
+        renderPayments(acct);
+        var us = $("uniform-status");
+        if (acct.uniformPaid) { us.textContent = "Paid ✓"; us.style.color = "var(--green)"; }
+        else { us.textContent = "Not paid yet"; us.style.color = "var(--red)"; }
+      }
+
       /* ================= LOGIN ================= */
       $("login-form").addEventListener("submit", function (e) {
         e.preventDefault();
-        var u = $("username").value.trim(), p = $("password").value.trim();
-        if (!u || !p) { $("login-err").style.display = "block"; return; }
-        $("login-err").style.display = "none";
-        $("screen-login").classList.remove("active");
-        $("screen-main").classList.add("active");
-        window.scrollTo(0, 0);
-        toast("Welcome back, Noah! 👋");
+        var u = $("username").value.trim().toLowerCase();
+        var p = $("password").value;
+        var err = $("login-err");
+        if (!u || !p) {
+          err.textContent = "Please type your username and password.";
+          err.style.display = "block";
+          return;
+        }
+        var acct = ACCOUNTS[u];
+        if (!acct) {
+          err.textContent = "Wrong username or password — please check and try again.";
+          err.style.display = "block";
+          return;
+        }
+        sha256Hex(p).then(function (h) {
+          if (h !== acct.passHash) {
+            err.textContent = "Wrong username or password — please check and try again.";
+            err.style.display = "block";
+            return;
+          }
+          err.style.display = "none";
+          applyAthlete(acct);
+          $("screen-login").classList.remove("active");
+          $("screen-main").classList.add("active");
+          window.scrollTo(0, 0);
+          toast("Welcome back, " + acct.name + "! 👋");
+        });
       });
       $("logout-btn").addEventListener("click", function () {
         $("screen-main").classList.remove("active");
@@ -929,8 +1119,8 @@
           { name: "Cap 3", desc: "Dark-blue belt · 3 yellow stripes", color: "#083d75", word: "#ffd94d", stripes: 3, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
           { name: "Cap 2", desc: "Dark-blue belt · 2 yellow stripes", color: "#083d75", word: "#ffd94d", stripes: 2, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
           { name: "Cap 1", desc: "Dark-blue belt · 1 yellow stripe", color: "#083d75", word: "#ffd94d", stripes: 1, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
-          { name: "Dark Blue", desc: "Plain dark-blue belt — no stripe", color: "#0b63b8", word: "#ffd94d", stripes: 0, sc: "", state: "now", cert: "doing", status: "Noah is here ⭐", clbl: "Certificate in progress" },
-          { name: "Sky Blue", desc: "The first belt", color: "#7ec3ee", word: "#0b4d86", stripes: 0, sc: "", state: "done", cert: "earned", status: "✓ Passed", clbl: "Certificate earned ✓" }
+          { name: "Dark Blue", desc: "Plain dark-blue belt — no stripe", color: "#0b63b8", word: "#ffd94d", stripes: 0, sc: "", state: "locked", cert: "todo", status: "Coming later", clbl: "Certificate to earn" },
+          { name: "Sky Blue", desc: "The first belt", color: "#7ec3ee", word: "#0b4d86", stripes: 0, sc: "", state: "now", cert: "doing", status: "You are here ⭐", clbl: "Certificate in progress" }
         ];
         var html = '<div class="stairs-top">▲ TOP</div>';
         html += steps.map(function (s, i) {
@@ -966,7 +1156,7 @@
       var blue = BELTS[1], bp = beltProgress(blue);
       $("ring-prog").style.strokeDashoffset = (238.7 * (1 - bp.pct / 100)).toFixed(1);
       $("ring-text").textContent = bp.pct + "%";
-      $("ring-caption").innerHTML = "Dark Blue Belt: <strong>" + bp.done + " of " + bp.total + " techniques learned</strong>. " +
+      $("ring-caption").innerHTML = "<strong>0 of 26 techniques learned</strong>. " +
         "Keep going — finish them all to be ready for the belt test at the end of December!";
 
       /* ================= BELT TAB ================= */
@@ -1031,14 +1221,20 @@
       }).join("");
 
       /* ================= PAYMENTS TAB ================= */
-      $("pay-list").innerHTML = PAYMENTS.map(function (p) {
-        var h = '<div class="pay-row"><div><div class="t-name">' + p.name + '</div><div class="t-sub">' + p.sub + "</div></div>" +
-          '<span class="amt" style="margin-left:auto;">' + p.amt + '</span><span class="tag ' + p.cls + '">' + p.tag + "</span></div>";
-        if (p.pay) {
-          h += '<a class="btn-pay" href="' + UNIFORM_PAY_URL + '" target="_blank" rel="noopener" style="margin:-.2rem 0 1rem;">Pay the Uniform — $60 💳</a>';
-        }
-        return h;
-      }).join("");
+      function renderPayments(acct) {
+        var rows = [
+          { name: "Vovinam Uniform (Vo Phuc)", sub: "One-time · $60 · in stock at the center", amt: "$60",
+            tag: acct.uniformPaid ? "PAID ✓" : "NOT PAID", cls: acct.uniformPaid ? "paid" : "due", pay: !acct.uniformPaid }
+        ];
+        $("pay-list").innerHTML = rows.map(function (p) {
+          var h = '<div class="pay-row"><div><div class="t-name">' + p.name + '</div><div class="t-sub">' + p.sub + "</div></div>" +
+            '<span class="amt" style="margin-left:auto;">' + p.amt + '</span><span class="tag ' + p.cls + '">' + p.tag + "</span></div>";
+          if (p.pay) {
+            h += '<a class="btn-pay" href="' + UNIFORM_PAY_URL + '" target="_blank" rel="noopener" style="margin:-.2rem 0 1rem;">Pay the Uniform — $60 💳</a>';
+          }
+          return h;
+        }).join("");
+      }
 
       /* ================= VIDEO MODAL ================= */
       function openVideo(name, sub, cat) {
@@ -1049,7 +1245,7 @@
       $("modal-close").addEventListener("click", function () { $("video-modal").classList.remove("open"); });
       $("video-modal").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("open"); });
       $("next-tech-btn").addEventListener("click", function () {
-        openVideo("Đá Tạt — Side Kick", "Leg Techniques", "Leg Techniques");
+        openVideo("Trung Bình Tấn — Middle Stance", "Stances", "Stances");
       });
       var alertPreview = $("home-alert-preview");
       if (alertPreview) alertPreview.addEventListener("click", function () { goTab("alerts"); });
@@ -1063,7 +1259,7 @@
         r.onload = function () {
           $("avatar-img").src = r.result;
           $("avatar").classList.add("has-photo");
-          toast("Photo added! 📸 (demo — it stays on this device only)");
+          toast("Photo added! 📸 (it stays on this device only)");
         };
         r.readAsDataURL(f);
       });
@@ -1073,7 +1269,7 @@
       (function () {
         /* ---- Account link: ?athlete=<username> or #/athlete/<username> ----
            Pre-fills the login username so each family opens THEIR athlete's
-           account link (e.g. index.html?athlete=noah.usavvf). */
+           account link (e.g. index.html?athlete=firstname.usavvf). */
         var athlete = null;
         try {
           var q = new URLSearchParams(window.location.search);
@@ -1091,9 +1287,9 @@
           var p = document.getElementById("password");
           if (u && athlete) {
             u.value = athlete;
-            /* A real account link was used: clear the demo's pre-filled
-               password so the family types their own. */
-            if (p && p.value === "champion") p.value = "";
+            /* A real account link was used: the password field starts
+               empty so the family types their own. */
+            if (p) p.value = "";
             if (p) { try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); } }
           }
         }
