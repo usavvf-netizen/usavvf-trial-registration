@@ -409,8 +409,43 @@
   var submitBtn = document.getElementById('submitBtn');
   var submitLabel = document.getElementById('submitLabel');
   var WA_NUMBER = '14647331443';
-  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/info@usavvf.org';
-  var AUTORESPONSE = 'Thank you for registering for a FREE Vovinam trial class with the USA Vovinam Viet Vo Dao Federation (USAVVF). We received your registration and will confirm your trial class on WhatsApp shortly. — USAVVF, WhatsApp +1 (464) 733-1443';
+  var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/usavvf@gmail.com';
+  function buildAutoresponse(parent, child, center, day, trial){
+    var L = [];
+    L.push('Congratulations! \uD83C\uDF89');
+    L.push('');
+    L.push('Dear ' + parent + ',');
+    L.push('');
+    L.push(child + ' is registered for a FREE Vovinam trial class with the USA Vovinam Viet Vo Dao Federation (USAVVF).');
+    L.push('');
+    L.push('YOUR TRIAL CLASS');
+    L.push('\u2022 Center: ' + center);
+    if (day) L.push('\u2022 Day: ' + day);
+    L.push('\u2022 Class: ' + trial);
+    L.push('\u2022 Please arrive 10 minutes early.');
+    L.push('');
+    L.push('WHAT TO BRING');
+    L.push('\u2022 Comfortable sports clothes');
+    L.push('\u2022 A water bottle');
+    L.push('\u2022 No uniform needed for the trial \u2014 we provide everything.');
+    L.push('');
+    L.push('We will also confirm your spot on WhatsApp shortly.');
+    L.push('');
+    L.push('STAY CONNECTED');
+    L.push('\u2022 Website: https://www.usavvf.org');
+    L.push('\u2022 WhatsApp / Phone: +1 (464) 733-1443');
+    L.push('\u2022 Facebook: https://www.facebook.com/profile.php?id=1181098355081681');
+    L.push('\u2022 Instagram: https://www.instagram.com/usavvf');
+    L.push('\u2022 TikTok: https://www.tiktok.com/@usa.vovinam.feder');
+    L.push('\u2022 YouTube: https://www.youtube.com/@usavvf-federation');
+    L.push('\u2022 Threads: https://www.threads.net/@usavvf');
+    L.push('\u2022 X: https://x.com/USAVVF');
+    L.push('');
+    L.push('We look forward to seeing ' + child + ' on the mat!');
+    L.push('');
+    L.push('\u2014 USA Vovinam Viet Vo Dao Federation (USAVVF)');
+    return L.join('\n');
+  }
 
   function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
   function radioVal(name){
@@ -492,7 +527,7 @@
       _subject: 'New Free Trial Registration — USAVVF',
       _template: 'table',
       _cc: 'contact@usavvf.org',
-      _autoresponse: AUTORESPONSE,
+      _autoresponse: buildAutoresponse(parent, child, center, day, trial),
       _captcha: 'false',
       'Parent / Guardian': parent,
       'Parent Phone / WhatsApp': phone,
